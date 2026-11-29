@@ -93,7 +93,7 @@ export function Playground({
   const edgeRows = useMemo(() => current.graph.edges, [current]);
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       {/* Provenance banner — states exactly what was run, and what is not. */}
       <div className="bg-muted border-border rounded-md border p-4 text-sm">
         <p className="font-semibold">Output provenance</p>
@@ -215,7 +215,7 @@ export function Playground({
       {tab === "graph" && (
         <div className="space-y-4">
           <div>
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold">
                 <code className="bg-muted rounded px-1">mjdi.graph/1</code> JSON export
               </h3>
@@ -226,7 +226,7 @@ export function Playground({
             </pre>
           </div>
           <div>
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold">Graphviz DOT</h3>
               <CopyButton text={current.dot} label="DOT" />
             </div>
@@ -239,7 +239,7 @@ export function Playground({
 
       {tab === "output" && (
         <div className="space-y-2">
-          <div className="flex justify-between">
+          <div className="flex flex-wrap justify-between gap-2">
             <p className="text-muted-foreground text-sm">
               The exact printed output of <code className="bg-muted rounded px-1">{current.example}</code>{" "}
               on the release toolchain (the test runner pins these bytes).
@@ -264,7 +264,7 @@ export function Playground({
             time.
           </p>
           <div>
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold">The rejected variant</h3>
               <CopyButton text={current.validation.code} label="fixture" />
             </div>

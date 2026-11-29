@@ -131,3 +131,17 @@
   font-size: inherit;
   color: inherit;
 }
+
+/* Mobile safety net: inline code and prose may break anywhere rather than
+   forcing the page wider than the viewport. Block code (pre) keeps its own
+   horizontal scroll. */
+p code,
+li code,
+td code,
+dd code {
+  overflow-wrap: anywhere;
+}
+html,
+body {
+  overflow-x: clip;
+}

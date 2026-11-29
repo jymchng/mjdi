@@ -156,7 +156,7 @@ export function McpPlayground() {
   };
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -192,7 +192,7 @@ export function McpPlayground() {
           </div>
         )}
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="min-w-0 space-y-4">
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((preset) => (
             <Button
@@ -207,8 +207,8 @@ export function McpPlayground() {
             </Button>
           ))}
         </div>
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="space-y-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+          <div className="min-w-0 space-y-2">
             <Label htmlFor="mcp-request">JSON-RPC request</Label>
             <Textarea
               id="mcp-request"
@@ -226,8 +226,8 @@ export function McpPlayground() {
               Send request
             </Button>
           </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Label htmlFor="mcp-response">Response</Label>
               {status !== null && (
                 <Badge
@@ -241,7 +241,7 @@ export function McpPlayground() {
             </div>
             <pre
               id="mcp-response"
-              className="border-border max-h-[260px] min-h-[220px] overflow-auto rounded-lg border bg-zinc-950 p-4 font-mono text-xs leading-5 text-zinc-100"
+              className="border-border max-h-[260px] min-h-[220px] w-full max-w-full overflow-auto rounded-lg border bg-zinc-950 p-4 font-mono text-xs leading-5 text-zinc-100"
             >
               {send.isError ? (
                 <span className="text-red-400">
