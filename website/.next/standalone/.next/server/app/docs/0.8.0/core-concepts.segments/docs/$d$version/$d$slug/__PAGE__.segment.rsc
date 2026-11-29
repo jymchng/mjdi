@@ -1,0 +1,415 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/310f3d610f60cdd8.js","/_next/static/chunks/e2338b0afb60171a.js","/_next/static/chunks/06ec782829e62aa5.js","/_next/static/chunks/df33091d6ad2729f.js","/_next/static/chunks/aa82d27c0ae86492.js","/_next/static/chunks/4ea6758f4dbe196a.js","/_next/static/chunks/c0753862806f1b68.js","/_next/static/chunks/d1e9d58e614ab04f.js","/_next/static/chunks/6100f270c7a029ef.js"],""]
+3:I[92591,["/_next/static/chunks/310f3d610f60cdd8.js","/_next/static/chunks/e2338b0afb60171a.js","/_next/static/chunks/06ec782829e62aa5.js","/_next/static/chunks/df33091d6ad2729f.js","/_next/static/chunks/aa82d27c0ae86492.js","/_next/static/chunks/4ea6758f4dbe196a.js","/_next/static/chunks/c0753862806f1b68.js","/_next/static/chunks/d1e9d58e614ab04f.js","/_next/static/chunks/6100f270c7a029ef.js"],"VersionSwitcher"]
+10:I[34504,["/_next/static/chunks/310f3d610f60cdd8.js","/_next/static/chunks/e2338b0afb60171a.js","/_next/static/chunks/06ec782829e62aa5.js","/_next/static/chunks/df33091d6ad2729f.js","/_next/static/chunks/aa82d27c0ae86492.js","/_next/static/chunks/4ea6758f4dbe196a.js","/_next/static/chunks/c0753862806f1b68.js","/_next/static/chunks/d1e9d58e614ab04f.js","/_next/static/chunks/6100f270c7a029ef.js"],"DocCopyButton"]
+12:I[73435,["/_next/static/chunks/310f3d610f60cdd8.js","/_next/static/chunks/e2338b0afb60171a.js","/_next/static/chunks/06ec782829e62aa5.js","/_next/static/chunks/df33091d6ad2729f.js","/_next/static/chunks/aa82d27c0ae86492.js","/_next/static/chunks/4ea6758f4dbe196a.js","/_next/static/chunks/c0753862806f1b68.js","/_next/static/chunks/d1e9d58e614ab04f.js","/_next/static/chunks/6100f270c7a029ef.js"],"Markdown"]
+14:I[85206,["/_next/static/chunks/310f3d610f60cdd8.js","/_next/static/chunks/e2338b0afb60171a.js","/_next/static/chunks/06ec782829e62aa5.js","/_next/static/chunks/df33091d6ad2729f.js","/_next/static/chunks/aa82d27c0ae86492.js","/_next/static/chunks/4ea6758f4dbe196a.js","/_next/static/chunks/c0753862806f1b68.js","/_next/static/chunks/d1e9d58e614ab04f.js","/_next/static/chunks/6100f270c7a029ef.js"],"DocPager"]
+15:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/0bd6498bda341889.js"],"OutletBoundary"]
+16:"$Sreact.suspense"
+:HL["/_next/static/chunks/b9ef641e76e3a351.css","style"]
+0:{"buildId":"0zB8d6Ges5LPh7Jt6xSim","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"grid gap-8 xl:grid-cols-[minmax(0,1fr)_240px]","children":[["$","article",null,{"className":"min-w-0","children":[["$","div",null,{"className":"border-border mb-8 space-y-3 border-b pb-6","children":[["$","div",null,{"className":"flex flex-wrap items-start justify-between gap-3","children":[["$","div",null,{"className":"space-y-3","children":[["$","p",null,{"className":"text-muted-foreground flex flex-wrap items-center gap-2 text-xs tracking-wider uppercase","children":["mjdi docs",["$","$L2",null,{"href":"/docs/0.8.0","className":"bg-muted text-muted-foreground hover:border-foreground/30 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-medium tracking-normal transition-colors","children":[["$","span",null,{"className":"font-mono","children":["v","0.8.0"]}],["$","span",null,{"className":"text-amber-600 dark:text-amber-400","children":"archived"}]]}],["$","$L3",null,{"current":"0.8.0","slugsByVersion":{"0.10.0":["index","getting-started","tutorial","core-concepts","playground","usage","providers","third-party","dependency-declaration","linear-services","linear-patterns","injectable","lifecycle","runtime-validation","registry-overrides","scope-guard","container-guard","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","reentrancy","construction-ordering","concurrency","testing","examples-guide","composition-roots","graph-export","graph-visualization","graph-diff","explain-resolution","ide-integration","release-metadata","compiler-compatibility","lifecycle-safety-diagnostics","close-semantics","lifecycle-failure-policy","validation-output-contract","test-inventory","runtime-error-reference","alias-semantics","scope-behavior-matrix","release-checklist","migration-notes","api-reference","architecture","docs-website","technical-investigation","release-report-0.10.0","release-report-0.9.0","acceptance-criteria","known-limitations","mcp-server","changelog","lifecycle-tracing","cache-statistics","performance"],"0.9.0":["index","getting-started","tutorial","core-concepts","usage","providers","third-party","dependency-declaration","linear-services","linear-patterns","injectable","lifecycle","runtime-validation","registry-overrides","scope-guard","container-guard","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","reentrancy","construction-ordering","concurrency","testing","examples-guide","composition-roots","graph-export","graph-visualization","graph-diff","explain-resolution","ide-integration","release-metadata","compiler-compatibility","lifecycle-safety-diagnostics","close-semantics","lifecycle-failure-policy","validation-output-contract","test-inventory","runtime-error-reference","alias-semantics","scope-behavior-matrix","release-checklist","migration-notes","api-reference","architecture","docs-website","technical-investigation","release-report-0.9.0","acceptance-criteria","known-limitations","mcp-server","changelog","lifecycle-tracing","cache-statistics","performance"],"0.8.0":["index","getting-started","tutorial","core-concepts","usage","providers","third-party","dependency-declaration","linear-services","linear-patterns","injectable","lifecycle","runtime-validation","registry-overrides","scope-guard","container-guard","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","reentrancy","construction-ordering","concurrency","testing","examples-guide","composition-roots","graph-export","graph-visualization","graph-diff","explain-resolution","ide-integration","api-reference","architecture","docs-website","technical-investigation","acceptance-criteria","known-limitations","mcp-server","changelog","lifecycle-tracing","cache-statistics","performance"],"0.7.0":["index","getting-started","tutorial","core-concepts","playground","usage","providers","third-party","dependency-declaration","linear-services","injectable","lifecycle","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","testing","examples-guide","api-reference","architecture","docs-website","technical-investigation","release-report-0.10.0","release-report-0.9.0","acceptance-criteria","known-limitations","mcp-server","changelog"],"0.6.0":["index","getting-started","tutorial","core-concepts","playground","usage","providers","third-party","dependency-declaration","linear-services","injectable","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","testing","examples-guide","api-reference","architecture","docs-website","technical-investigation","release-report-0.10.0","release-report-0.9.0","acceptance-criteria","known-limitations","mcp-server","changelog"],"0.5.0":["index","getting-started","tutorial","core-concepts","playground","usage","providers","third-party","dependency-declaration","injectable","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","testing","examples-guide","api-reference","architecture","docs-website","technical-investigation","release-report-0.10.0","release-report-0.9.0","acceptance-criteria","known-limitations","mcp-server","changelog"],"0.4.0":["index","getting-started","tutorial","core-concepts","usage","providers","third-party","dependency-declaration","injectable","patterns","faq","scopes-and-lifetimes","ownership-and-memory","compile-time-validation","diagnostics","reentrancy","construction-ordering","concurrency","testing","examples-guide","composition-roots","api-reference","architecture","technical-investigation","acceptance-criteria","known-limitations","changelog"]},"variant":"compact"}]]}],"$L4","$L5","$L6"]}],"$L7"]}],"$L8"]}],"$L9","$La"]}],"$Lb"]}],["$Lc","$Ld","$Le"],"$Lf"]}],"loading":null,"isPartial":false}
+4:["$","h1",null,{"className":"text-3xl font-bold tracking-tight","children":"Core Concepts"}]
+5:["$","p",null,{"className":"text-muted-foreground max-w-3xl leading-7","children":"This document defines the vocabulary mjdi uses and the mental model behind"}]
+6:["$","p",null,{"className":"text-muted-foreground flex items-center gap-1.5 text-xs","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-file-code2 lucide-file-code-2 size-3.5","aria-hidden":"true","children":[["$","path","1pf5j1",{"d":"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"}],["$","path","tnqrlb",{"d":"M14 2v4a2 2 0 0 0 2 2h4"}],["$","path","oke12k",{"d":"m5 12-3 3 3 3"}],["$","path","112psh",{"d":"m9 18 3-3-3-3"}],"$undefined"]}],"Source:"," ",["$","code",null,{"className":"bg-muted rounded px-1 py-0.5 font-mono","children":"content/docs/0.8.0/core-concepts.md (archived snapshot)"}]]}]
+11:T2650,# Core Concepts
+
+This document defines the vocabulary mjdi uses and the mental model behind
+it: what "compile-time-first" means, what the moving parts are, and how
+Mojo's value semantics shape the design. Code samples here are minimal; the
+[Tutorial](tutorial.md) and [Usage guide](usage.md) show complete programs.
+
+## What dependency injection buys you
+
+Dependency injection (DI) is a simple discipline: instead of a service
+*constructing* the things it needs, it *declares* what it needs, and
+something else (the DI library) supplies those things. The payoff is that
+wiring becomes data you can inspect and validate, services become
+constructible in isolation (with test doubles supplied where the real
+dependencies would go), and the application's structure is visible in one
+place instead of being scattered through `__init__` calls.
+
+mjdi implements that discipline for Mojo — and nothing else. It is a DI
+library, not an application framework: no HTTP, no routing, no
+configuration file formats, no lifecycle beyond object construction and
+instance caching.
+
+## What "compile-time-first" means
+
+mjdi's defining property is the split between what happens before your
+program runs and what happens while it runs:
+
+| Phase | mjdi does | mjdi does not |
+|-------|-----------|---------------|
+| **Compile time** | Store provider registrations in the registry's type; discover `Inject` fields through reflection; build the dependency graph; validate it (missing providers, duplicates, lifetime conflicts, alias validity); specialize all resolution dispatch per registry. | Store instances, execute factories or constructors, hold any runtime state. |
+| **Runtime** | Construct services; execute factories; cache singleton/scoped instances in slots; supply value-provider values; hand out owned values and copies. | Discover provider metadata that was knowable at compile time; fall back to a dynamic registry. |
+
+The practical consequence: **an invalid graph fails to compile.** Deleting a
+provider that someone depends on, registering the same type twice, or making
+a singleton depend on a scoped service are all compile errors — with
+diagnostics that name the consumer and the dependency. The small residue of
+conditions that genuinely depend on runtime values (a value provider whose
+value was never set, a factory that raises) is reported at runtime, by
+design; see [Compile-time validation](compile-time-validation.md) for the
+exact boundary.
+
+## The moving parts
+
+### Services
+
+A **service** is a struct that participates in the graph. Services conform
+to `Injectable` and declare dependencies as `Inject[T]` fields:
+
+```mojo
+struct UserService(Injectable):
+    var repository: Inject[UserRepository]
+    var logger: Inject[Logger]
+```
+
+Reading a dependency is always `self.field.value()` — a method call, because
+Mojo 1.2.0 has no `@property`. The contract and its rules are in
+[Injectable](injectable.md); the marker itself is documented in
+[Dependency declaration](dependency-declaration.md).
+
+### Providers
+
+A **provider** is a registration that answers "how do we make a `T`?" for
+some service type `T`. mjdi has four kinds, plus the `use_*` spelling for
+third-party types:
+
+| Kind | Registration | Supplies `T` by |
+|------|--------------|-----------------|
+| **Class** | `.register[T]()` | Invoking `T`'s `Injectable` construction contract (default-construct, then populate `Inject` fields). |
+| **Value** | `.register_value[T]()` + `container.set_value[T](v)` | Copying an application-supplied value out of a runtime slot. |
+| **Factory** | `.register_factory[T, make_t]()` | Invoking a compile-time-registered function at runtime — fresh per resolution by default, or cached (singleton/scoped) with an explicit scope. |
+| **Alias** | `.register_alias[From, To]()` | Constructing `From` through its own contract, with the **lifetime configuration** of `To`'s provider. |
+| **Third-party (use family)** | `.use_value[T]()` / `.use_provider[T, make_t]()` | The `register_value` / `register_factory` machinery spelled for types you do not own and cannot conform to `Injectable` — see [Third-party structures](providers.md#third-party-structures-the-use-family). |
+
+Each provider also has a **scope** (the lifetime of what it hands out) —
+except value providers (application-supplied); factories default to
+transient and support cached scopes via an explicit scope parameter.
+See [Providers](providers.md) for each kind in depth.
+
+### Scopes (lifetimes)
+
+A provider's **scope** says how often a new instance is produced:
+
+| Scope | Meaning |
+|-------|---------|
+| `transient` | A fresh instance on every resolution (the default). |
+| `singleton` | One canonical construction per container; consumers receive copies. |
+| `scoped` | One canonical construction per `Scope` value; consumers receive copies. |
+
+Registered with a parameter: `.register[T, provider_scope.singleton]()`.
+Under Mojo's value semantics "one canonical instance" means *one cached
+construction*; every consumer gets a **copy** of it, which is why cached
+lifetimes require `T: Copyable`. The full semantics — including what
+`create_scope()` and `close_scope()` actually do — are in
+[Scopes and lifetimes](scopes-and-lifetimes.md), and the ownership model is
+in [Ownership and memory](ownership-and-memory.md).
+
+### The registry (compile time)
+
+The **registry** is an immutable, type-level linked list of providers.
+`Registry()` is the empty registry; every `register*` call returns a *new*
+registry whose type parameters encode the accumulated provider set:
+
+```mojo
+comptime app_registry = (
+    Registry()
+    .register[UserRepository]()
+    .register[Logger, provider_scope.singleton]()
+    .register[UserService]()
+)
+```
+
+Nothing is mutated, nothing is global, and intermediate registries remain
+valid (which is how you compose base registries with feature registries —
+see [Patterns](patterns.md)). Because the provider set lives in the *type*,
+all lookups and validation are specialized per registry at compile time.
+
+### The container (runtime)
+
+`Container[type_of(app_registry)]()` builds the runtime half: one registry
+chain instance that owns the value slots and singleton caches, specialized
+resolution dispatch, and — in its constructor — the full graph validation
+walk. The `type_of` spelling is required because the registry is a
+compile-time *value* and a type parameter cannot bind a value directly
+(one of the documented deviations in
+[Known limitations](known-limitations.md)).
+
+The container's public surface is deliberately small: `resolve[T]()`,
+`set_value[T](v)`, `has_value[T]()`, and `create_scope()`. See
+[API reference](api-reference.md).
+
+### Scope values (runtime)
+
+`app.create_scope()` returns a `Scope[registry]` value that resolves in its
+own context: scoped providers cache per scope, and `scope.close_scope()`
+releases what the scope cached. Scopes exist so a unit of work (a request,
+a transaction, a checkout session) can have its own instances without
+building a new container. See
+[Scopes and lifetimes](scopes-and-lifetimes.md).
+
+### The composition root
+
+The **composition root** is the one place in your program where the registry
+is assembled and the container is built — conventionally the top of
+`main()`. Everything below it receives *values*, never the container.
+Keeping the root small and singular is the most valuable habit when using
+mjdi; see [Patterns](patterns.md).
+
+## Value semantics is not a footnote
+
+Mojo is a value-semantics language: an owned value has exactly one holder,
+and there is no safe way to hand out a second reference to it. mjdi takes
+this seriously instead of hiding it:
+
+- **Transient** resolutions return a fresh instance the caller owns.
+- **Singleton and scoped** providers cache one canonical construction and
+  hand out **copies**. Sharing observable state means putting that state
+  behind an explicitly shared handle (a value provider works well), not
+  mutating a singleton's fields.
+- Services whose cached lifetime requires copying must be `Copyable` and
+  implement the copy constructor; their `Inject` fields clone themselves
+  with `cloned()`.
+
+If you have used DI frameworks in reference-semantics languages, this is the
+single biggest adjustment — the [Ownership and memory](ownership-and-memory.md)
+document is written for exactly that transition.
+
+## What mjdi is not
+
+The product requirements draw a hard boundary, and the package honors it.
+mjdi does **not** provide:
+
+- HTTP servers, routing, controllers, or middleware;
+- application modules, plugin systems, or an event bus;
+- configuration file formats or environment handling (value providers carry
+  values, mjdi does not load them);
+- ORM features or database tooling;
+- a CLI, logging, or telemetry.
+
+If you need those, build them *on top of* mjdi as ordinary Mojo libraries
+whose wiring happens at your composition root.
+
+## Concept map for the experienced
+
+If you have used other DI libraries, the rough translation is:
+
+| Elsewhere | mjdi |
+|-----------|------|
+| Module / component | `comptime` registry composition (`Registry()` chains) |
+| `@Inject` annotation / constructor injection | `Inject[T]` fields (field injection, two-phase construction) |
+| `bind(Interface.class).to(Impl.class)` | composition under value semantics (an `Inject[Impl]` field inside your abstraction), or `register_alias` for lifetime binding |
+| `@Singleton` | `provider_scope.singleton` |
+| Request scope / child container | `create_scope()` / `Scope[registry]` |
+| `get<T>()` service locator | `resolve[T]()` — legitimate **only** at the composition root |
+| Runtime graph validation | compile-time validation, with a documented runtime remainder |
+
+The last row is the point of the library: the graph is a compile-time
+artifact, and the compiler is the validator.
+7:["$","$L10",null,{"version":"0.8.0","slug":"core-concepts","title":"Core Concepts","rawMarkdown":"$11"}]
+8:["$","div",null,{"className":"border-border text-muted-foreground bg-muted/40 flex items-start gap-2 rounded-lg border px-3 py-2 text-xs leading-5","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-archive mt-0.5 size-3.5 shrink-0","aria-hidden":"true","children":[["$","rect","1wp1u1",{"width":"20","height":"5","x":"2","y":"3","rx":"1"}],["$","path","1s80jp",{"d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"}],["$","path","a56b0p",{"d":"M10 12h4"}],"$undefined"]}],["$","p",null,{"children":["You are viewing the"," ",["$","strong",null,{"className":"text-foreground font-medium","children":["frozen docs for mjdi ","0.8.0"]}]," ","(archived)."," ",["$","$L2",null,{"href":"/docs/0.10.0/core-concepts","className":"text-foreground font-medium underline underline-offset-4","children":"View this page in the latest version"}],"."]}]]}]
+13:T26de,This document defines the vocabulary mjdi uses and the mental model behind
+it: what "compile-time-first" means, what the moving parts are, and how
+Mojo's value semantics shape the design. Code samples here are minimal; the
+[Tutorial](/docs/0.8.0/tutorial) and [Usage guide](/docs/0.8.0/usage) show complete programs.
+
+## What dependency injection buys you
+
+Dependency injection (DI) is a simple discipline: instead of a service
+*constructing* the things it needs, it *declares* what it needs, and
+something else (the DI library) supplies those things. The payoff is that
+wiring becomes data you can inspect and validate, services become
+constructible in isolation (with test doubles supplied where the real
+dependencies would go), and the application's structure is visible in one
+place instead of being scattered through `__init__` calls.
+
+mjdi implements that discipline for Mojo — and nothing else. It is a DI
+library, not an application framework: no HTTP, no routing, no
+configuration file formats, no lifecycle beyond object construction and
+instance caching.
+
+## What "compile-time-first" means
+
+mjdi's defining property is the split between what happens before your
+program runs and what happens while it runs:
+
+| Phase | mjdi does | mjdi does not |
+|-------|-----------|---------------|
+| **Compile time** | Store provider registrations in the registry's type; discover `Inject` fields through reflection; build the dependency graph; validate it (missing providers, duplicates, lifetime conflicts, alias validity); specialize all resolution dispatch per registry. | Store instances, execute factories or constructors, hold any runtime state. |
+| **Runtime** | Construct services; execute factories; cache singleton/scoped instances in slots; supply value-provider values; hand out owned values and copies. | Discover provider metadata that was knowable at compile time; fall back to a dynamic registry. |
+
+The practical consequence: **an invalid graph fails to compile.** Deleting a
+provider that someone depends on, registering the same type twice, or making
+a singleton depend on a scoped service are all compile errors — with
+diagnostics that name the consumer and the dependency. The small residue of
+conditions that genuinely depend on runtime values (a value provider whose
+value was never set, a factory that raises) is reported at runtime, by
+design; see [Compile-time validation](/docs/0.8.0/compile-time-validation) for the
+exact boundary.
+
+## The moving parts
+
+### Services
+
+A **service** is a struct that participates in the graph. Services conform
+to `Injectable` and declare dependencies as `Inject[T]` fields:
+
+```mojo
+struct UserService(Injectable):
+    var repository: Inject[UserRepository]
+    var logger: Inject[Logger]
+```
+
+Reading a dependency is always `self.field.value()` — a method call, because
+Mojo 1.2.0 has no `@property`. The contract and its rules are in
+[Injectable](/docs/0.8.0/injectable); the marker itself is documented in
+[Dependency declaration](/docs/0.8.0/dependency-declaration).
+
+### Providers
+
+A **provider** is a registration that answers "how do we make a `T`?" for
+some service type `T`. mjdi has four kinds, plus the `use_*` spelling for
+third-party types:
+
+| Kind | Registration | Supplies `T` by |
+|------|--------------|-----------------|
+| **Class** | `.register[T]()` | Invoking `T`'s `Injectable` construction contract (default-construct, then populate `Inject` fields). |
+| **Value** | `.register_value[T]()` + `container.set_value[T](/docs/0.8.0/v)` | Copying an application-supplied value out of a runtime slot. |
+| **Factory** | `.register_factory[T, make_t]()` | Invoking a compile-time-registered function at runtime — fresh per resolution by default, or cached (singleton/scoped) with an explicit scope. |
+| **Alias** | `.register_alias[From, To]()` | Constructing `From` through its own contract, with the **lifetime configuration** of `To`'s provider. |
+| **Third-party (use family)** | `.use_value[T]()` / `.use_provider[T, make_t]()` | The `register_value` / `register_factory` machinery spelled for types you do not own and cannot conform to `Injectable` — see [Third-party structures](/docs/0.8.0/providers#third-party-structures-the-use-family). |
+
+Each provider also has a **scope** (the lifetime of what it hands out) —
+except value providers (application-supplied); factories default to
+transient and support cached scopes via an explicit scope parameter.
+See [Providers](/docs/0.8.0/providers) for each kind in depth.
+
+### Scopes (lifetimes)
+
+A provider's **scope** says how often a new instance is produced:
+
+| Scope | Meaning |
+|-------|---------|
+| `transient` | A fresh instance on every resolution (the default). |
+| `singleton` | One canonical construction per container; consumers receive copies. |
+| `scoped` | One canonical construction per `Scope` value; consumers receive copies. |
+
+Registered with a parameter: `.register[T, provider_scope.singleton]()`.
+Under Mojo's value semantics "one canonical instance" means *one cached
+construction*; every consumer gets a **copy** of it, which is why cached
+lifetimes require `T: Copyable`. The full semantics — including what
+`create_scope()` and `close_scope()` actually do — are in
+[Scopes and lifetimes](/docs/0.8.0/scopes-and-lifetimes), and the ownership model is
+in [Ownership and memory](/docs/0.8.0/ownership-and-memory).
+
+### The registry (compile time)
+
+The **registry** is an immutable, type-level linked list of providers.
+`Registry()` is the empty registry; every `register*` call returns a *new*
+registry whose type parameters encode the accumulated provider set:
+
+```mojo
+comptime app_registry = (
+    Registry()
+    .register[UserRepository]()
+    .register[Logger, provider_scope.singleton]()
+    .register[UserService]()
+)
+```
+
+Nothing is mutated, nothing is global, and intermediate registries remain
+valid (which is how you compose base registries with feature registries —
+see [Patterns](/docs/0.8.0/patterns)). Because the provider set lives in the *type*,
+all lookups and validation are specialized per registry at compile time.
+
+### The container (runtime)
+
+`Container[type_of(app_registry)]()` builds the runtime half: one registry
+chain instance that owns the value slots and singleton caches, specialized
+resolution dispatch, and — in its constructor — the full graph validation
+walk. The `type_of` spelling is required because the registry is a
+compile-time *value* and a type parameter cannot bind a value directly
+(one of the documented deviations in
+[Known limitations](/docs/0.8.0/known-limitations)).
+
+The container's public surface is deliberately small: `resolve[T]()`,
+`set_value[T](/docs/0.8.0/v)`, `has_value[T]()`, and `create_scope()`. See
+[API reference](/docs/0.8.0/api-reference).
+
+### Scope values (runtime)
+
+`app.create_scope()` returns a `Scope[registry]` value that resolves in its
+own context: scoped providers cache per scope, and `scope.close_scope()`
+releases what the scope cached. Scopes exist so a unit of work (a request,
+a transaction, a checkout session) can have its own instances without
+building a new container. See
+[Scopes and lifetimes](/docs/0.8.0/scopes-and-lifetimes).
+
+### The composition root
+
+The **composition root** is the one place in your program where the registry
+is assembled and the container is built — conventionally the top of
+`main()`. Everything below it receives *values*, never the container.
+Keeping the root small and singular is the most valuable habit when using
+mjdi; see [Patterns](/docs/0.8.0/patterns).
+
+## Value semantics is not a footnote
+
+Mojo is a value-semantics language: an owned value has exactly one holder,
+and there is no safe way to hand out a second reference to it. mjdi takes
+this seriously instead of hiding it:
+
+- **Transient** resolutions return a fresh instance the caller owns.
+- **Singleton and scoped** providers cache one canonical construction and
+  hand out **copies**. Sharing observable state means putting that state
+  behind an explicitly shared handle (a value provider works well), not
+  mutating a singleton's fields.
+- Services whose cached lifetime requires copying must be `Copyable` and
+  implement the copy constructor; their `Inject` fields clone themselves
+  with `cloned()`.
+
+If you have used DI frameworks in reference-semantics languages, this is the
+single biggest adjustment — the [Ownership and memory](/docs/0.8.0/ownership-and-memory)
+document is written for exactly that transition.
+
+## What mjdi is not
+
+The product requirements draw a hard boundary, and the package honors it.
+mjdi does **not** provide:
+
+- HTTP servers, routing, controllers, or middleware;
+- application modules, plugin systems, or an event bus;
+- configuration file formats or environment handling (value providers carry
+  values, mjdi does not load them);
+- ORM features or database tooling;
+- a CLI, logging, or telemetry.
+
+If you need those, build them *on top of* mjdi as ordinary Mojo libraries
+whose wiring happens at your composition root.
+
+## Concept map for the experienced
+
+If you have used other DI libraries, the rough translation is:
+
+| Elsewhere | mjdi |
+|-----------|------|
+| Module / component | `comptime` registry composition (`Registry()` chains) |
+| `@Inject` annotation / constructor injection | `Inject[T]` fields (field injection, two-phase construction) |
+| `bind(Interface.class).to(Impl.class)` | composition under value semantics (an `Inject[Impl]` field inside your abstraction), or `register_alias` for lifetime binding |
+| `@Singleton` | `provider_scope.singleton` |
+| Request scope / child container | `create_scope()` / `Scope[registry]` |
+| `get<T>()` service locator | `resolve[T]()` — legitimate **only** at the composition root |
+| Runtime graph validation | compile-time validation, with a documented runtime remainder |
+
+The last row is the point of the library: the graph is a compile-time
+artifact, and the compiler is the validator.
+9:["$","$L12",null,{"content":"$13"}]
+a:["$","$L14",null,{"prev":{"slug":"tutorial","title":"Tutorial"},"next":{"slug":"usage","title":"Usage guide"},"version":"0.8.0"}]
+b:["$","aside",null,{"className":"sticky top-14 hidden max-h-[calc(100vh-3.5rem)] self-start xl:block","children":["$","nav",null,{"aria-label":"On this page","className":"py-2 pr-2","children":[["$","p",null,{"className":"text-muted-foreground mb-3 flex items-center gap-1.5 px-2 text-xs font-semibold tracking-wider uppercase","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-list-tree size-3.5","aria-hidden":"true","children":[["$","path","1bmf0i",{"d":"M21 12h-8"}],["$","path","1pqkrb",{"d":"M21 6H8"}],["$","path","1tm79t",{"d":"M21 18h-8"}],["$","path","1ywdgy",{"d":"M3 6v4c0 1.1.9 2 2 2h3"}],["$","path","2wc746",{"d":"M3 10v6c0 1.1.9 2 2 2h3"}],"$undefined"]}],"On this page"]}],["$","ul",null,{"className":"border-border space-y-1.5 border-l pl-2 text-sm","children":[["$","li","what-dependency-injection-buys-you",{"children":["$","a",null,{"href":"#what-dependency-injection-buys-you","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"What dependency injection buys you"}]}],["$","li","what-compile-time-first-means",{"children":["$","a",null,{"href":"#what-compile-time-first-means","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"What \"compile-time-first\" means"}]}],["$","li","the-moving-parts",{"children":["$","a",null,{"href":"#the-moving-parts","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"The moving parts"}]}],["$","li","services",{"className":"pl-4","children":["$","a",null,{"href":"#services","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"Services"}]}],["$","li","providers",{"className":"pl-4","children":["$","a",null,{"href":"#providers","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"Providers"}]}],["$","li","scopes-lifetimes",{"className":"pl-4","children":["$","a",null,{"href":"#scopes-lifetimes","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"Scopes (lifetimes)"}]}],["$","li","the-registry-compile-time",{"className":"pl-4","children":["$","a",null,{"href":"#the-registry-compile-time","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"The registry (compile time)"}]}],["$","li","the-container-runtime",{"className":"pl-4","children":["$","a",null,{"href":"#the-container-runtime","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"The container (runtime)"}]}],["$","li","scope-values-runtime",{"className":"pl-4","children":["$","a",null,{"href":"#scope-values-runtime","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"Scope values (runtime)"}]}],["$","li","the-composition-root",{"className":"pl-4","children":["$","a",null,{"href":"#the-composition-root","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"The composition root"}]}],["$","li","value-semantics-is-not-a-footnote",{"children":["$","a",null,{"href":"#value-semantics-is-not-a-footnote","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"Value semantics is not a footnote"}]}],["$","li","what-mjdi-is-not",{"children":["$","a",null,{"href":"#what-mjdi-is-not","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"What mjdi is not"}]}],["$","li","concept-map-for-the-experienced",{"children":["$","a",null,{"href":"#concept-map-for-the-experienced","className":"text-muted-foreground hover:text-foreground block py-0.5 transition-colors","children":"Concept map for the experienced"}]}]]}]]}]}]
+c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/b9ef641e76e3a351.css","precedence":"next"}]
+d:["$","script","script-0",{"src":"/_next/static/chunks/d1e9d58e614ab04f.js","async":true}]
+e:["$","script","script-1",{"src":"/_next/static/chunks/6100f270c7a029ef.js","async":true}]
+f:["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]
+17:null

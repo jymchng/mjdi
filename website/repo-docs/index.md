@@ -67,6 +67,8 @@ history.
 | [Scope behavior matrix](scope-behavior-matrix.md) | The provider/lifetime/scope matrix with cache ownership — every row test-pinned (P0-10). |
 | [Release checklist](release-checklist.md) | The release gate, the CI jobs, and the manual pre-tag checklist. |
 | [Migration notes](migration-notes.md) | Every 0.9.0 change classified: additive / behavior clarification / bug fix / deprecation / breaking. |
+| [Migration guide: 0.7 → 0.8](migration-0.7-to-0.8.md) | The actual 0.8.0 API delta with before/after examples and verification steps. |
+| [Migration guide template](migration-guide-template.md) | The structure every future release's migration guide extends. |
 
 ### Reference
 

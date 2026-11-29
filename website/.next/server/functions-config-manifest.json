@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/docs": {},
+    "/api/docs/[version]/[slug]": {},
+    "/api/mcp": {},
+    "/llms.txt": {}
+  }
+}

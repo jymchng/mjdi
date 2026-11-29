@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/docs/layout,_N_T_/docs/[version]/layout,_N_T_/docs/[version]/[slug]/layout,_N_T_/docs/[version]/[slug]/page,_N_T_/docs/0.4.0/changelog"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/docs/$d$version/$d$slug/__PAGE__",
+    "/docs/$d$version/$d$slug",
+    "/docs/$d$version",
+    "/docs",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,86 @@
+# mjdi
+
+> mjdi 0.10.0 — compile-time-first dependency injection for Mojo 1.2.0. Type-declared dependencies (Inject[T]), compile-time registered providers, compile-time validated dependency graphs, and a runtime Container for construction, caching and scopes.
+
+Documentation URLs are versioned: /docs/<version>/<page>. The current version is 0.10.0. Every page is copyable as markdown — the raw source of each page lives at /api/docs/<version>/<page>.md (text/markdown).
+
+## Documentation pages (version 0.10.0)
+
+- [mjdi Documentation](/docs/0.10.0): Welcome to the documentation for mjdi, the compile-time-first dependency
+- [Getting Started](/docs/0.10.0/getting-started): This guide takes you from a bare machine to a running, dependency-injected
+- [Tutorial: Building a Task-Tracking Application](/docs/0.10.0/tutorial): This tutorial builds a small but complete application — a task tracker — in
+- [Core Concepts](/docs/0.10.0/core-concepts): This document defines the vocabulary mjdi uses and the mental model behind
+- [Playground (P2-13)](/docs/0.10.0/playground): The playground is the website's guided tour of mjdi: four
+- [mjdi Usage Guide](/docs/0.10.0/usage): This guide describes the actual implemented behavior of mjdi on Mojo 1.2.0.
+- [Providers: The Four Kinds](/docs/0.10.0/providers): A provider answers "how do we make a T?" for one registered service type.
+- [Third-Party Types Guide](/docs/0.10.0/third-party): How to wire structs you do not own — types from other libraries, generated
+- [Declaring Dependencies with Inject[T]](/docs/0.10.0/dependency-declaration): Inject[T] is how a service says "I need a T". This document covers the
+- [Linear services](/docs/0.10.0/linear-services): Linear services are mjdi's answer to resources that must be used exactly
+- [Linear resource patterns (P1-21 / P1-22)](/docs/0.10.0/linear-patterns): Resource-oriented services — transactions, file leases, lock tokens,
+- [The Injectable Contract](/docs/0.10.0/injectable): Injectable is the construction contract that lets mjdi build and wire a
+- [Lifecycle hooks: InjectableLifecycle](/docs/0.10.0/lifecycle): InjectableLifecycle is the opt-in lifecycle contract for services mjdi
+- [Runtime validation (P1-06 / P1-07)](/docs/0.10.0/runtime-validation): Compile-time graph validation remains the primary validation
+- [Registry overrides: typed test composition (P1-09)](/docs/0.10.0/registry-overrides): The override family gives mjdi a first-class, typed override
+- [Scope guard (P1-13): with_scope and ScopeGuard](/docs/0.10.0/scope-guard): Mojo has no with statement, but it has something just as strong:
+- [Container guard (P1-14): with_container and ContainerGuard](/docs/0.10.0/container-guard): The container sibling of the scope guard: a safe
+- [Patterns and Best Practices](/docs/0.10.0/patterns): Practical guidance for structuring real applications with mjdi on Mojo
+- [FAQ](/docs/0.10.0/faq): Short answers to the questions that come up most often. Each answer links
+- [Scopes and Lifetimes](/docs/0.10.0/scopes-and-lifetimes): Every provider hands out instances according to a scope: transient
+- [Ownership and Memory](/docs/0.10.0/ownership-and-memory): Mojo is a value-semantics language: an owned value has exactly one holder,
+- [Compile-Time Validation](/docs/0.10.0/compile-time-validation): mjdi's promise is that an invalid dependency graph fails to compile. This
+- [Diagnostics Reference](/docs/0.10.0/diagnostics): Every mjdi diagnostic begins with mjdi: and is assembled at compile
+- [Re-entrancy guard (P1-20)](/docs/0.10.0/reentrancy): Compile-time graph validation follows Inject fields — it cannot see
+- [Construction ordering contract (P1-18)](/docs/0.10.0/construction-ordering): mjdi's construction, caching, and teardown behavior is deterministic
+- [Concurrency contract (P1-19)](/docs/0.10.0/concurrency): The supported compiler (Mojo 1.2.0, build 2016d0cd) ships no
+- [Testing with and of mjdi](/docs/0.10.0/testing): This page covers both directions: how mjdi's own quality gates work (the
+- [Examples Guide](/docs/0.10.0/examples-guide): The examples/ directory ships twelve runnable applications — one per
+- [Composition roots: starter templates (P1-05)](/docs/0.10.0/composition-roots): templates/ ships four complete composition-root starter templates.
+- [Dependency graph export (P1-01)](/docs/0.10.0/graph-export): graph_json and graph_dot export a registry's dependency graph as
+- [Dependency graph visualization (P1-02)](/docs/0.10.0/graph-visualization): The documentation website ships an interactive graph viewer that
+- [Graph diff: comparing two exports (P1-03)](/docs/0.10.0/graph-diff): scripts/graph_diff.py compares two mjdi.graph/1 exports and reports
+- [Explain resolution (P1-04)](/docs/0.10.0/explain-resolution): explain_resolutionregistry, T answers "why is T resolved this
+- [IDE integration starter (P1-11)](/docs/0.10.0/ide-integration): mjdi's diagnostics are plain text with a stable shape — the mjdi:
+- [Release metadata and versioning (P0-01)](/docs/0.10.0/release-metadata): mjdi has one canonical release manifest: release/manifest.json.
+- [Compiler compatibility matrix (P0-02)](/docs/0.10.0/compiler-compatibility): mjdi's compiler support is evidence-based: every platform claim in this
+- [Lifecycle safety diagnostics (P0-03)](/docs/0.10.0/lifecycle-safety-diagnostics): mjdi can tell you when a cached resource was dropped without its cleanup
+- [Container and Scope close semantics (P0-04)](/docs/0.10.0/close-semantics): Close behavior in mjdi is precisely specified and test-pinned by
+- [Lifecycle failure policy (P0-05)](/docs/0.10.0/lifecycle-failure-policy): What happens when lifecycle cleanup fails? mjdi's answer is precise,
+- [The validation output contract (P0-06)](/docs/0.10.0/validation-output-contract): Every diagnostic mjdi controls carries a stable identifier — a pinned
+- [Test inventory and coverage definitions (P0-07)](/docs/0.10.0/test-inventory): mjdi publishes one authoritative test inventory, generated from the
+- [The runtime error reference (P0-08)](/docs/0.10.0/runtime-error-reference): mjdi's four runtime failure categories produce consistent, actionable
+- [Alias semantics (P0-09)](/docs/0.10.0/alias-semantics): Aliases in mjdi are explicit, deterministic, and test-pinned by
+- [The provider/lifetime/scope behavior matrix (P0-10)](/docs/0.10.0/scope-behavior-matrix): The complete, verified behavior of every provider lifetime when resolved
+- [Release and CI checklist (P0-01/P0-02/P0-07 integration)](/docs/0.10.0/release-checklist): The practical gate every mjdi release passes. The workflows under
+- [Migration notes (0.9.0)](/docs/0.10.0/migration-notes): Every change in mjdi 0.9.0 classified per the release policy. The default
+- [API Reference](/docs/0.10.0/api-reference): Complete reference for mjdi 0.8.0 on Mojo 1.2.0, organized by area (P1-12). Signatures are generated from the source (scripts/gen_api_reference.py parses mjdi/.mojo), so the documented signatures cannot drift from the declarations; regenerate with python3 scripts/gen_api_reference.py (CI re-checks with --check). Behavior summaries link to the deep-dive pages. Everything under Package exports imports from mjdi directly.
+- [mjdi Architecture](/docs/0.10.0/architecture): This document describes mjdi's components, the compile-time/runtime split
+- [Documentation website](/docs/0.10.0/docs-website): The mjdi repository ships a documentation website (website/, a Next.js
+- [mjdi Technical Investigation Report](/docs/0.10.0/technical-investigation): Target compiler: Mojo 1.2.0 (2016d0cd), installed from PyPI (mojo==1.2.0,
+- [Release report — mjdi 0.10.0 (P2: advanced capabilities and ecosystem expansion)](/docs/0.10.0/release-report-0.10.0): Released 2026-11-24 against mojo 1.2.0 (2016d0cd). This report records
+- [mjdi 0.9.0 release report — P0: trust, correctness, and release readiness](/docs/0.10.0/release-report-0.9.0): This report covers deliverables A–F of the P0 mission: the implementation
+- [mjdi Acceptance Criteria Status](/docs/0.10.0/acceptance-criteria): Status of every acceptance criterion from the product requirements, as of
+- [mjdi Known Limitations](/docs/0.10.0/known-limitations): This document describes behavior that the current Mojo compiler (1.2.0)
+- [MCP server](/docs/0.10.0/mcp-server): The mjdi repository ships a documentation website (website/, a Next.js
+- [Changelog](/docs/0.10.0/changelog): The canonical changelog lives at the repository root:
+- [Lifecycle tracing (P1-15)](/docs/0.10.0/lifecycle-tracing): Container[registry, traced=True] (and the scope it creates —
+- [Cache statistics (P1-16)](/docs/0.10.0/cache-statistics): Container[registry, traced=False, collect_stats=True] (and the scopes
+- [Performance benchmarks (P1-17)](/docs/0.10.0/performance): The benchmark suite measures every resolution path plus the compile-time
+
+## Raw markdown
+
+- Single page: /api/docs/0.10.0/<page>.md — Content-Type: text/markdown
+- Full bundle: /api/docs/0.10.0/bundle.md — every page of 0.10.0 concatenated in reading order
+
+## Archived versions
+
+- 0.9.0 (P0 hardening: trust, correctness, and release readiness, released 2026-11-21): /docs/0.9.0/index — same raw pattern /api/docs/0.9.0/<page>.md
+- 0.8.0 (P1 enhancements: graph intelligence, guards, observability, released 2026-11-20): /docs/0.8.0/index — same raw pattern /api/docs/0.8.0/<page>.md
+- 0.7.0 (Injectable lifecycle hooks, released 2026-11-20): /docs/0.7.0/index — same raw pattern /api/docs/0.7.0/<page>.md
+- 0.6.0 (Linear services, released 2026-11-19): /docs/0.6.0/index — same raw pattern /api/docs/0.6.0/<page>.md
+- 0.5.0 (Documentation website and MCP endpoint, released 2026-11-19): /docs/0.5.0/index — same raw pattern /api/docs/0.5.0/<page>.md
+- 0.4.0 (Third-party structures, released 2026-11-19): /docs/0.4.0/index — same raw pattern /api/docs/0.4.0/<page>.md
+
+## MCP endpoint
+
+- /api/mcp — Model Context Protocol server (Streamable HTTP, JSON-RPC 2.0 over POST, stateless, CORS enabled). Tools: list_doc_versions, list_docs, get_doc, search_docs, get_quickstart, get_api_reference, get_changelog, list_examples, get_example. Resources: every documentation page of every version as mjdi://docs/<version>/<slug> (text/markdown).
+

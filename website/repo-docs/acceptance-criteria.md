@@ -104,3 +104,31 @@ are implemented, tested, and documented:
 | P0-09 alias semantics hardening | **Complete** | `docs/alias-semantics.md`, `tests/test_alias_semantics.mojo`, `tests/compile_fail/cf_alias_target_alias.mojo` |
 | P0-10 scope semantics clarity | **Complete** | `docs/scope-behavior-matrix.md`, `tests/test_scope_matrix.mojo` |
 | Release gate | **Complete** | `scripts/release_gate.sh`, `ci.yml` (metadata job), `release.yml` (tag validation) |
+
+## P2 enhancement status (v0.10.0)
+
+All 18 P2 items from the advanced-capabilities mission are addressed: 16
+implemented and verified, 2 deferred with executable compiler experiments
+(the mission's own deferral rule). The full per-item evidence table lives
+in the [0.10.0 release report](release-report-0.10.0.md).
+
+| P2 | Status | Where it lives |
+|----|--------|----------------|
+| P2-01 keyed registrations | **Complete** | `mjdi/keyed.mojo`, `tests/test_keyed.mojo`, `docs/keyed-registrations.md`, `cf_duplicate_keyed` / `cf_reserved_key` / `cf_unkeyed_with_keyed_only` |
+| P2-02 qualified dependencies | **Complete** | `Inject[T, K]` + `DefaultKey`, `cf_missing_qualified`, the E021/E007 variants |
+| P2-03 multi-bindings | **Complete** | `mjdi/multi.mojo` (`All[T]`, `count_all`), `tests/test_multi_bind.mojo`, `docs/multi-bindings.md` |
+| P2-04 optional dependencies | **Complete** | `mjdi/optional.mojo` (`OptionalInject[T]`), `tests/test_optional.mojo`, `docs/optional-dependencies.md` |
+| P2-05 provider decorators | **Complete** | `mjdi/decorator.mojo` (`ProviderDecorator`, `DecoratedProvider`), `tests/test_provider_decorators.mojo`, `docs/provider-decorators.md` |
+| P2-06 async factories | **Deferred with compiler evidence** | `experiments/exp11_async_feasibility.mojo`, `docs/async-factories.md` |
+| P2-07 assisted injection | **Complete** | `mjdi/assisted.mojo`, `tests/test_assisted.mojo`, `docs/assisted-injection.md`, `cf_assisted_resolve` / `cf_assisted_non_assisted`, `crash_assisted_unpopulated` |
+| P2-08 registry bundles | **Complete** | `add_provider[H, R]`, `tests/test_bundles.mojo`, `docs/registry-bundles.md`, `cf_bundle_collision` |
+| P2-09 conditional providers | **Complete** | `comptime if` patterns, `tests/test_conditional.mojo`, `docs/conditional-providers.md` |
+| P2-10 named/child scopes | **Complete** | `create_scope(name)` / `child_scope()`, `tests/test_child_scopes.mojo` + `test_scope_matrix.mojo`, `docs/child-scopes.md`, `examples/scope_hierarchy` |
+| P2-11 borrowed providers | **Deferred with compiler evidence** | `experiments/exp12_borrowed_feasibility.mojo`, `docs/borrowed-providers.md` |
+| P2-12 factory dependency metadata | **Complete** | `register_factory_with_deps`, `tests/test_factory_deps.mojo`, `docs/factory-dependencies.md`, `cf_factory_dep_unregistered` |
+| P2-13 playground | **Complete** | `/playground` route, `tools/playground_export.mojo`, `scripts/export_playground_artifacts.py`, `docs/playground.md` |
+| P2-14 MCP improvements | **Complete** | 5 new read-only tools in `/api/mcp`, `website/src/lib/mcp-tools.ts`, `website/tests/mcp-tools.test.ts`, `tests/python/test_mcp_tools.py`, size caps |
+| P2-15 documentation quality gates | **Complete** | `scripts/verify_docs.py`, the CI documentation step, `docs/testing.md` gate section |
+| P2-16 migration guides | **Complete** | `docs/migration-0.7-to-0.8.md`, `docs/migration-guide-template.md` |
+| P2-17 package distribution | **Complete** | `scripts/install.sh`, `scripts/make_release.py` (archive + SHA256SUMS + SBOM), `docs/distribution.md` |
+| P2-18 security posture | **Complete** | `SECURITY.md`, `docs/security-posture.md`, workflow least-privilege, release checksums + SBOM |

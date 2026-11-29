@@ -1,0 +1,32 @@
+# Netlify deployment for the mjdi documentation website.
+#
+# Deploys the full Next.js application (server-side rendering, the
+# /api/mcp MCP endpoint, and the /api/docs raw-markdown endpoints) via the
+# official Next.js runtime. Point a Netlify site at this repository; the
+# build copies the repository's documentation/example sources into the app
+# directory so they ship inside the serverless bundle (declared in
+# next.config.ts via outputFileTracingIncludes).
+#
+# For static-only hosting (GitHub Pages) and bare-metal Docker targets, see
+# website/README.md.
+
+[build]
+  base = "website"
+  command = "bun install && cp -r ../docs repo-docs && cp -r ../examples repo-examples && bun run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The Next.js runtime handles SSR, route handlers (/api/mcp, /api/docs),
+# static asset serving and caching headers.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Sensible security headers for a documentation site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

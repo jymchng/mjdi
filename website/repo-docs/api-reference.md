@@ -4,7 +4,7 @@ Complete reference for mjdi 0.8.0 on Mojo 1.2.0, organized by area (P1-12). **Si
 
 ## Package exports
 
-```mojo
+```mojo snippet
 from mjdi import (
     Container,
     Scope,
@@ -61,7 +61,7 @@ over the container/scope specialization it asserts on. See
 [Testing](testing.md) for the full guide and
 `examples/testing_patterns` for runnable patterns.
 
-```mojo
+```mojo snippet
 from mjdi import (
     assert_missing_values,      # pins the missing-value report exactly
     assert_value_inventory,     # pins the value-provider inventory
@@ -112,7 +112,7 @@ its comptime report):
 
 The empty provider registry — the starting point of every composition. Registration methods return a new registry whose type encodes the accumulated provider set; nothing is mutated.
 
-```mojo
+```mojo snippet
 struct Registry(ProviderChain, RuntimeChain, Defaultable, Movable, Deinitable)
 ```
 
@@ -124,7 +124,7 @@ Graph validation runs when a Container is constructed. See [Getting started](get
 
 The runtime DI container specialized for the compile-time registry: type-based resolution, runtime value slots, scopes, runtime validation, tracing, statistics, and the re-entrancy guard.
 
-```mojo
+```mojo snippet
 struct Container[
     registry: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
     traced: Bool = False,
@@ -142,7 +142,7 @@ Generic parameters: `registry` (the provider chain), `traced` (P1-15, default Fa
 
 The dependency marker: a struct field declared as `var repo: Inject[Repo]` marks a dependency mjdi resolves and populates automatically.
 
-```mojo
+```mojo snippet
 struct Inject[T: Movable & Deinitable, K: AnyType = DefaultKey](ResolvableField, Defaultable)
 ```
 
@@ -154,7 +154,7 @@ struct Inject[T: Movable & Deinitable, K: AnyType = DefaultKey](ResolvableField,
 
 The construction contract for automatically-wired types: default-construct, resolve every `Inject` field, run lifecycle hooks.
 
-```mojo
+```mojo snippet
 trait Injectable(Defaultable, Movable, Deinitable)
 ```
 
@@ -166,7 +166,7 @@ Override `create` for custom construction. See [Injectable](injectable.md).
 
 Validates a registry's whole dependency graph at compile time (missing providers, cycles, lifetime conflicts).
 
-```mojo
+```mojo snippet
 def validate_registry[Q: AnyType]() -> None
 ```
 
@@ -180,7 +180,7 @@ Container construction runs this automatically; call it explicitly to trigger th
 
 The lexical scope guard (P1-13): runs a body with a freshly created scope and guarantees `close_scope()` on normal completion and on every error path.
 
-```mojo
+```mojo snippet
 def with_scope[
     registry: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
     R: Movable & Deinitable,
@@ -202,7 +202,7 @@ The body is a thin capture-free function taking the scope by mutable reference a
 
 The container guard (P1-14): runs a body with the container and guarantees `close()` on both exit paths.
 
-```mojo
+```mojo snippet
 def with_container[
     registry: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
     R: Movable & Deinitable,
@@ -224,7 +224,7 @@ See [Container guard](container-guard.md).
 
 The structured result of `validate_runtime()` (P1-07): a validity flag, a problem count, and a human-readable report.
 
-```mojo
+```mojo snippet
 struct RuntimeValidation(Defaultable, Copyable, Movable, Deinitable)
 ```
 
@@ -238,7 +238,7 @@ See [Runtime validation](runtime-validation.md).
 
 The provider category enum: `class_provider`, `value_provider`, `factory_provider`, `alias_provider`.
 
-```mojo
+```mojo snippet
 __enum provider_kind
 ```
 
@@ -250,7 +250,7 @@ Enums have no `__eq__` on the target compiler — compare `_get_enum_discriminan
 
 Records which registration method produced a descriptor (graph metadata; how `override*` registrations are recognized).
 
-```mojo
+```mojo snippet
 __enum provider_origin
 ```
 
@@ -262,7 +262,7 @@ See [Graph export](graph-export.md).
 
 The linear provider descriptor: participates in the registry chain with the linear lifetime (constructed per use).
 
-```mojo
+```mojo snippet
 struct LinearProvider[T: LinearService](ProviderSpec)
 ```
 
@@ -276,7 +276,7 @@ See [Linear services](linear-services.md).
 
 The lifetime enum: `transient` (fresh per resolution), `singleton` (one canonical instance per resolving context), `scoped` (one per Scope).
 
-```mojo
+```mojo snippet
 __enum provider_scope
 ```
 
@@ -290,7 +290,7 @@ Cached lifetimes hand out copies — the provided type must be Copyable. See [Sc
 
 One registered provider plus the rest of the registry — the chain node type every `register*`/`override*` call returns.
 
-```mojo
+```mojo snippet
 struct ProviderRegistry[
     H: ProviderSpec,
     Rest: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
@@ -307,7 +307,7 @@ See [Registry overrides](registry-overrides.md) for the `override` family.
 
 A logical resolution scope owning its own instance caches: scoped providers cache per scope; singletons resolved through a scope cache in it.
 
-```mojo
+```mojo snippet
 struct Scope[
     registry: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
     traced: Bool = False,
@@ -327,7 +327,7 @@ Mirrors the Container's runtime-validation and observability surface (`value_inv
 
 Cache-statistics counters (P1-16): hits, misses, constructions, insertions, releases, factory runs, scope creations.
 
-```mojo
+```mojo snippet
 struct CacheStats(Defaultable, Copyable, Movable, Deinitable)
 ```
 
@@ -339,7 +339,7 @@ Per-owner (container or scope); read with `stats_snapshot()`/`stats_report()`; `
 
 The opt-in lifecycle-safety tracking log (P0-03): cache insertions and releases recorded by the `debug_tracking=True` specializations.
 
-```mojo
+```mojo snippet
 struct DebugLog[capacity: Int = 64](Defaultable, Movable, Deinitable)
 ```
 
@@ -353,7 +353,7 @@ Pull model like `TraceLog` (bounded, overflow-flagged); read through `debug_repo
 
 The opt-in lifecycle contract: `post_construct` runs after mjdi finishes wiring an instance; `pre_destruct` runs before mjdi releases a cached canonical instance.
 
-```mojo
+```mojo snippet
 trait InjectableLifecycle
 ```
 
@@ -365,7 +365,7 @@ Both methods are required (no trait defaults). See [Lifecycle hooks](lifecycle.m
 
 One recorded lifecycle event (P1-15): `kind`, `service`, and `detail` strings in deterministic order.
 
-```mojo
+```mojo snippet
 struct TraceEvent(Defaultable, Copyable, Movable, Deinitable)
 ```
 
@@ -377,7 +377,7 @@ See [Lifecycle tracing](lifecycle-tracing.md).
 
 The bounded, ordered trace-event log behind traced containers and scopes (`TraceLog[capacity]`, default 256 events, overflow flag).
 
-```mojo
+```mojo snippet
 struct TraceLog[capacity: Int = 256](Defaultable, Movable, Deinitable)
 ```
 
@@ -391,7 +391,7 @@ See [Lifecycle tracing](lifecycle-tracing.md).
 
 The linear-service contract: construct in place through the resolver-taking constructor, consume through exactly one visitor, destroy explicitly.
 
-```mojo
+```mojo snippet
 trait LinearService(Defaultable)
 ```
 
@@ -403,7 +403,7 @@ Linear services opt out of Movable/Deinitable; the value-returning resolve canno
 
 The canonical linear annotation value — a comptime `LinearMarker` whose label is the literal `"mjdi:linear"`.
 
-```mojo
+```mojo snippet
 comptime mjdi_linear = LinearMarker()  # label: "mjdi:linear"
 
 # Attach it above the struct definition:
@@ -420,7 +420,7 @@ Attach with `@__annotation(mjdi_linear)` above the struct.
 
 The compile-time query: true when `T` carries the `mjdi_linear` annotation.
 
-```mojo
+```mojo snippet
 def is_linear[T: AnyType]() -> Bool
 ```
 
@@ -432,7 +432,7 @@ See [Linear services](linear-services.md).
 
 Ownership guard for scopes (P1-13): move a scope in, resolve through the guard, close exactly once (explicitly or in `__deinit__`, which fires during error unwinding too).
 
-```mojo
+```mojo snippet
 struct ScopeGuard[
     registry: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
     traced: Bool = False,
@@ -450,7 +450,7 @@ See [Scope guard](scope-guard.md).
 
 Ownership guard for containers (P1-14): the container-level sibling of `ScopeGuard` with `close()` exactly once.
 
-```mojo
+```mojo snippet
 struct ContainerGuard[
     registry: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
     traced: Bool = False,
@@ -470,7 +470,7 @@ See [Container guard](container-guard.md).
 
 The public resolution capability trait implemented by `Container` and `Scope`.
 
-```mojo
+```mojo snippet
 trait DependencyResolver
 ```
 
@@ -484,7 +484,7 @@ Custom construction overrides take `R: DependencyResolver`. See [Injectable](inj
 
 Exports a registry's dependency graph as deterministic, versioned JSON (schema `mjdi.graph/1`) — nodes (service, provider kind, registration source, effective lifetime, alias/linear/copyable flags, validity) and edges (consumer → dependency).
 
-```mojo
+```mojo snippet
 def graph_json[Q: ProviderChain]() -> String
 ```
 
@@ -496,7 +496,7 @@ The export never validates: invalid graphs export with problems marked. See [Gra
 
 Exports the same graph as Graphviz DOT with per-kind colors, dashed alias edges, hexagonal linear nodes, and red invalid borders.
 
-```mojo
+```mojo snippet
 def graph_dot[Q: ProviderChain]() -> String
 ```
 
@@ -508,7 +508,7 @@ See [Graph export](graph-export.md).
 
 Explains how a service is resolved (P1-04): provider, effective lifetime, dependency chain, construction path, cache owner, scope requirement, copyability, validation status.
 
-```mojo
+```mojo snippet
 def explain_resolution[Q: ProviderChain, T: AnyType]() -> String
 ```
 
@@ -520,7 +520,7 @@ See [Explain resolution](explain-resolution.md).
 
 A one-line registry summary (`providers: N`) for reports.
 
-```mojo
+```mojo snippet
 def registry_summary[Q: ProviderChain]() -> String
 ```
 
@@ -534,7 +534,7 @@ See [Graph export](graph-export.md).
 
 Registers a class provider under a compile-time key type (P2-01): multiple implementations of one abstraction coexist as `(service, key)` pairs encoded in the registry type.
 
-```mojo
+```mojo snippet
     def register_keyed[
         T: Movable & Deinitable,
         K: AnyType,
@@ -552,7 +552,7 @@ Duplicate pairs are rejected at registration (MJDI-E004 keyed variant); `Default
 
 Registers a runtime value under a compile-time key: `set_value[Keyed[T, K]](Keyed[T, K](v))` supplies it before resolution.
 
-```mojo
+```mojo snippet
     def register_keyed_value[T: Movable & Deinitable, K: AnyType](
         self,
     ) -> ProviderRegistry[KeyedValueProvider[T, K], Self]
@@ -566,7 +566,7 @@ Same Copyable rules as `register_value`. See [Keyed and qualified registrations]
 
 Registers a factory under a compile-time key: `register_keyed_factory[T, K, factory, scope]()` — the factory runs like a `register_factory` provider.
 
-```mojo
+```mojo snippet
     def register_keyed_factory[
         T: Movable & Deinitable,
         K: AnyType,
@@ -585,7 +585,7 @@ Same lifetime rules as `register_factory`. See [Keyed and qualified registration
 
 The keyed provider marker: `Keyed[T, K]` names the `(service, key)` pair for resolution (`Container.resolve[Keyed[Session, PrimaryKey]]()`) and value slot addressing.
 
-```mojo
+```mojo snippet
 struct Keyed[T: Movable & Deinitable, K: AnyType](Movable, Deinitable)
 ```
 
@@ -597,7 +597,7 @@ struct Keyed[T: Movable & Deinitable, K: AnyType](Movable, Deinitable)
 
 The reserved key for unkeyed registrations: `Inject[T]` is `Inject[T, DefaultKey]`, so pre-0.10.0 code keeps compiling unchanged.
 
-```mojo
+```mojo snippet
 struct DefaultKey
 ```
 
@@ -609,7 +609,7 @@ Registering explicitly under `DefaultKey` is rejected (MJDI-E023) — it stays t
 
 The multi-binding field marker (P2-03): `var plugins: All[Plugin]` resolves EVERY provider registered for `Plugin`, in registration order, as a `List[Plugin]`.
 
-```mojo
+```mojo snippet
 struct All[T: Movable & Deinitable](ResolvableField, Defaultable)
 ```
 
@@ -621,7 +621,7 @@ No providers yields an EMPTY collection (legitimate; inspect with `count_all[T](
 
 Counts the providers registered for `T` without constructing any: the inspectable shape of a multi-binding.
 
-```mojo
+```mojo snippet
     def count_all[T: Movable & Deinitable](self) -> Int
 ```
 
@@ -633,7 +633,7 @@ See [Multi-bindings](multi-bindings.md).
 
 The optional dependency marker (P2-04): `var db: OptionalInject[Database]` resolves to a present/absent wrapper — absence is a runtime `present() == False`, never a validation failure.
 
-```mojo
+```mojo snippet
 struct OptionalInject[T: Movable & Deinitable, K: AnyType = DefaultKey](
     ResolvableField, Defaultable
 )
@@ -647,7 +647,7 @@ A PRESENT optional constructs through its provider, so construction failures sti
 
 The decorator trait (P2-05): `resolution_started` / `resolution_succeeded` / `resolution_failed` hooks (all defaulting to no-ops) that wrap any supported provider via `register_decorated[...]`.
 
-```mojo
+```mojo snippet
 trait ProviderDecorator
 ```
 
@@ -659,7 +659,7 @@ Hooks receive the resolution context, so a decorator resolves its own dependenci
 
 Wraps a provider with one or more decorators: `register_decorated[T, decorator, scope]()` — cross-cutting concerns (metrics, tracing, retries) without touching the service.
 
-```mojo
+```mojo snippet
     def register_decorated[
         T: Movable & Deinitable,
         D: ProviderDecorator,
@@ -677,7 +677,7 @@ Failures propagate unchanged after the failure hook; the graph reports the wrapp
 
 The assisted-parameter field marker (P2-07): `var connection: Assisted[ConnParam]` declares a field the CALLER supplies at construction time; every other field resolves through the validated graph.
 
-```mojo
+```mojo snippet
 struct Assisted[P: Movable & Deinitable](Defaultable, Movable, Deinitable)
 ```
 
@@ -689,7 +689,7 @@ Read before population aborts (MJDI-A002). Construct via `container.assisted[T](
 
 Registers an assisted factory: `register_assisted[T, P, factory]()` — the factory takes the caller-supplied parameter `P` plus whatever it resolves itself.
 
-```mojo
+```mojo snippet
     def register_assisted[
         T: Movable & Deinitable,
         P: Movable & Deinitable,
@@ -707,7 +707,7 @@ Assisted services are transient by design (the factory runs per construction); `
 
 The assisted construction entry point: `container.assisted[T](param)` / `scope.assisted[T](param)` constructs `T` with the caller-supplied parameter.
 
-```mojo
+```mojo snippet
     def assisted[T: Movable & Deinitable, P: Movable & Deinitable](mut self, var param: P) raises -> T
 ```
 
@@ -719,7 +719,7 @@ The capability behind `DependencyResolver.resolve_assisted` (default MJDI-R008).
 
 Composes a registry bundle (P2-08): `add_provider[H, R]()` attaches a reusable fragment (a generic function or a named comptime fragment) over any base registry.
 
-```mojo
+```mojo snippet
 def add_provider[
     H: ProviderSpec,
     R: ProviderChain & RuntimeChain & Defaultable & Movable & Deinitable,
@@ -734,7 +734,7 @@ Collision policy is the ordinary duplicate rule (MJDI-E004); composition is type
 
 Declares a factory's dependency metadata (P2-12): `register_factory_with_deps[T, factory, D1, D2, D3, scope]()` names up to three dependency types the factory resolves, so the graph, validation, and `explain_resolution` see through the factory.
 
-```mojo
+```mojo snippet
     def register_factory_with_deps[
         T: Movable & Deinitable,
         factory: def() raises thin -> T,
@@ -757,7 +757,7 @@ An undeclared dependency is an unregistered provider at validation (MJDI-E024 fa
 
 Creates a child scope (P2-10): the child inherits COPIES of what the parent resolved and owns every copy outright — closing the parent never touches the child.
 
-```mojo
+```mojo snippet
     def child_scope(mut self) raises -> Scope[Self.registry, Self.traced, Self.collect_stats, Self.reentrancy_guard, Self.debug_tracking]
 ```
 

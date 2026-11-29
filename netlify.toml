@@ -1,0 +1,28 @@
+# Netlify deployment for the mjdi documentation website (repo-root config).
+#
+# Deploys the full Next.js app in website/ (SSR, /api/mcp, /api/docs) via the
+# official Next.js runtime. The build copies docs/ and examples/ into the app
+# directory so they ship inside the serverless bundle (see
+# outputFileTracingIncludes in website/next.config.ts).
+#
+# Works for both Git-connected builds and `netlify deploy --build` run from
+# the repository root. website/netlify.toml is the equivalent config for a
+# site whose base directory is already website/.
+
+[build]
+  base = "website"
+  command = "bun install && rm -rf repo-docs repo-examples && mkdir repo-docs repo-examples && cp -r ../docs/. repo-docs/ && cp -r ../examples/. repo-examples/ && bun run build"
+  publish = "website/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
