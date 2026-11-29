@@ -1,0 +1,40 @@
+[workspace]
+name = "mjdi"
+description = "A compile-time-first dependency injection library for Mojo"
+authors = ["mjdi contributors"]
+channels = [
+  "https://conda.modular.com/max",
+  "https://conda.modular.com/max-nightly",
+  "https://repo.prefix.dev/modular-community",
+  "conda-forge",
+]
+# Platforms where the Mojo SDK is actually published. There is no official
+# Intel-macOS or Windows build of the compiler, so listing osx-64/win-64
+# here would make `pixi` fail the environment solve on those platforms.
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+mojo = ">=1.2.0"
+
+[tasks]
+# Convenience wrappers (the CI workflows call the same commands).
+version = "mojo --version"
+test = { cmd = "bash scripts/run_tests.sh", description = "Run the full mjdi test suite" }
+coverage = { cmd = "python3 scripts/coverage_report.py", description = "Library API-surface coverage gate" }
+example-coverage = { cmd = "python3 scripts/example_coverage.py", description = "Example API-surface coverage gate" }
+precompile = "mojo precompile mjdi -o mjdi.mojoc"
+experiments = { cmd = "bash -c 'for e in experiments/exp*.mojo; do echo \"--- $e\"; mojo run -I . \"$e\"; done'", description = "Run the compiler experiments" }
+graph-export = { cmd = "mojo run -I . tools/graph_export.mojo showcase json", description = "Print the showcase graph export" }
+graph-fixtures = { cmd = "bash scripts/export_graph_fixtures.sh", description = "Regenerate the graph fixtures" }
+graph-diff = { cmd = "python3 scripts/graph_diff.py tests/fixtures/graph_before.json tests/fixtures/graph_after.json", description = "Diff the before/after graph fixtures" }
+gen-diagnostics = { cmd = "python3 scripts/gen_diagnostics.py", description = "Regenerate the diagnostic catalog" }
+gen-api-reference = { cmd = "python3 scripts/gen_api_reference.py", description = "Regenerate the generated API reference" }
+bench = { cmd = "bash scripts/run_benchmarks.sh", description = "Run the benchmark suite (median of 3)" }
+
+[feature.website.dependencies]
+node = ">=22"
+
+[feature.website.tasks]
+# Website tasks (bun itself comes from the build image / CI setup-bun).
+web-install = { cmd = "cd website && bun install --frozen-lockfile", description = "Install website dependencies" }
+web-dev = { cmd = "cd website && bun run dev", description = "Run the docs website dev server" }

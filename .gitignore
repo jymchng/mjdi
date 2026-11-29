@@ -1,0 +1,4 @@
+.pixi/
+*.mojoc
+__pycache__/
+node_modules/

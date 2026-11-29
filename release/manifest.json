@@ -1,0 +1,103 @@
+{
+  "schema": "mjdi.release/1",
+  "comment": [
+    "The canonical release manifest (P0-01): the single source of truth for",
+    "mjdi's release metadata. Every other version declaration in the",
+    "repository (CHANGELOG.md, the website, the docs index, README, llms.txt,",
+    "the CI release gate) must agree with this file \u2014 scripts/validate_metadata.py",
+    "checks the whole set and CI fails on any drift. Edit this file first,",
+    "then propagate to the synced locations (see docs/release-metadata.md),",
+    "then write the CHANGELOG body. Historical doc versions are listed in",
+    "doc_versions and are never rewritten."
+  ],
+  "version": "0.10.0",
+  "previous_version": "0.9.0",
+  "title": "P2: advanced capabilities and ecosystem expansion",
+  "released": "2026-11-24",
+  "target_compiler": {
+    "name": "Mojo",
+    "version": "1.2.0",
+    "build": "2016d0cd",
+    "evidence": "mojo --version on the verified platform; see docs/compiler-compatibility.md"
+  },
+  "doc_versions": [
+    {
+      "version": "0.10.0",
+      "status": "latest",
+      "released": "2026-11-24",
+      "title": "P2: advanced capabilities and ecosystem expansion"
+    },
+    {
+      "version": "0.9.0",
+      "status": "archived",
+      "released": "2026-11-21",
+      "title": "P0 hardening: trust, correctness, and release readiness"
+    },
+    {
+      "version": "0.8.0",
+      "status": "archived",
+      "released": "2026-11-20",
+      "title": "P1 enhancements: graph intelligence, guards, observability"
+    },
+    {
+      "version": "0.7.0",
+      "status": "archived",
+      "released": "2026-11-20",
+      "title": "Injectable lifecycle hooks"
+    },
+    {
+      "version": "0.6.0",
+      "status": "archived",
+      "released": "2026-11-19",
+      "title": "Linear services"
+    },
+    {
+      "version": "0.5.0",
+      "status": "archived",
+      "released": "2026-11-19",
+      "title": "Documentation website and MCP endpoint"
+    },
+    {
+      "version": "0.4.0",
+      "status": "archived",
+      "released": "2026-11-19",
+      "title": "Third-party structures"
+    }
+  ],
+  "compiler_matrix": {
+    "comment": "Evidence tiers per target platform (P0-02). 'verified' = the full authoritative suite ran on real toolchain; 'ci-verified' = runs in CI runners but was not executed in the local release environment; 'experimental' = emulation-based evidence; 'unsupported' = the SDK is not published for the platform.",
+    "tiers": [
+      {
+        "platform": "linux-x86_64",
+        "tier": "verified",
+        "evidence": "The full authoritative suite executed on mojo 1.2.0 (2016d0cd), linux x86_64."
+      },
+      {
+        "platform": "linux-aarch64",
+        "tier": "ci-verified",
+        "evidence": "The official SDK publishes linux-aarch64; the CI job runs the suite on ubuntu-24.04-arm. Not executed in the local release environment."
+      },
+      {
+        "platform": "macos-arm64",
+        "tier": "ci-verified",
+        "evidence": "The official SDK publishes osx-arm64; the CI job runs the suite on macos-latest. No macOS host exists in the local release environment."
+      },
+      {
+        "platform": "linux-aarch64-emulated",
+        "tier": "experimental",
+        "evidence": "Optional qemu-user emulation run; see docs/compiler-compatibility.md for the recorded result."
+      },
+      {
+        "platform": "osx-x86_64",
+        "tier": "unsupported",
+        "evidence": "No Intel-macOS build of the Mojo SDK is published."
+      },
+      {
+        "platform": "windows-x86_64",
+        "tier": "unsupported",
+        "evidence": "No Windows build of the Mojo SDK is published."
+      }
+    ],
+    "release_gate": "The linux-x86_64 job is the required release gate; the ci-verified jobs run the same inventory and must pass when runners are available."
+  }
+}

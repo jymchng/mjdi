@@ -1,0 +1,5 @@
+# Runs lint-staged (prettier + eslint) on staged files for the website.
+# Git executes hooks from the repository root; the website package lives in
+# mjdi/website, so cd there first.
+cd "$(git rev-parse --show-toplevel)/mjdi/website" || exit 1
+bunx lint-staged

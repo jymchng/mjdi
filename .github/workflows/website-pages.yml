@@ -1,0 +1,73 @@
+name: Website — GitHub Pages
+
+# Build the documentation website as a fully static export and deploy it to
+# GitHub Pages. The static export contains every documentation page for
+# every version, the copy-as-markdown control (content is server-rendered
+# into the page), and the raw markdown baked as /api-data/<version>/<page>.md
+# static files. The /api/mcp MCP endpoint and /api/docs routes are
+# server-only — they exist on the Netlify and Docker deployments.
+#
+# Project sites are served from /<repo>/ — the workflow sets
+# NEXT_PUBLIC_BASE_PATH to the repository name automatically. Override it by
+# defining a PAGES_BASE_PATH repository variable (without slashes).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Resolve the Pages base path
+        id: base
+        run: |
+          if [ -n "${{ vars.PAGES_BASE_PATH }}" ]; then
+            echo "path=${{ vars.PAGES_BASE_PATH }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install website dependencies
+        working-directory: website
+        run: bun install --frozen-lockfile
+
+      - name: Build the static export
+        working-directory: website
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ steps.base.outputs.path }}
+        run: bun run build:pages
+
+      - name: Disable Jekyll processing
+        run: touch website/out/.nojekyll
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

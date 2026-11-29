@@ -1,0 +1,162 @@
+name: CI
+
+# Test mjdi on every push and pull request.
+# The toolchain comes from `mojoproject.toml` (pixi/magic both read it).
+# The matrix covers every platform the official Mojo SDK is published for
+# (Linux x64/ARM64, macOS ARM64) — there is no Intel-macOS or Windows build
+# of the compiler, so those runners cannot install the toolchain and are
+# intentionally excluded.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Minimal permissions: CI only reads the checkout and runs the suite; no
+# secrets, no writes, no deployments (P2-18).
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests / ${{ matrix.platform }} (${{ matrix.tier }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # P0-02 evidence tiers (docs/compiler-compatibility.md):
+          # - linux-x64 is the VERIFIED tier and the required release gate.
+          # - linux-arm64 / macos-arm64 are CI-VERIFIED: the official SDK
+          #   publishes them and the same authoritative inventory runs in CI;
+          #   no local-hardware run exists in the release environment.
+          - { os: ubuntu-latest, platform: linux-x64, tier: verified }
+          - { os: ubuntu-24.04-arm, platform: linux-arm64, tier: ci-verified }
+          - { os: macos-latest, platform: macos-arm64, tier: ci-verified }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Mojo toolchain (pixi)
+        uses: prefix-dev/setup-pixi@v0.8.0
+        with:
+          pixi-version: latest
+          cache: true
+
+      - name: Print toolchain versions
+        run: |
+          pixi run mojo --version
+
+      - name: Run the test suite (unit + compile-fail + crash-expected + e2e + golden examples + templates + python tooling)
+        run: |
+          pixi run bash scripts/run_tests.sh
+
+      - name: Coverage gates (API surface and examples, 95% minimum)
+        run: |
+          pixi run python3 scripts/coverage_report.py
+          pixi run python3 scripts/example_coverage.py
+
+      - name: Generated-artifact drift gates (graph fixtures, diagnostic catalog, API reference)
+        run: |
+          pixi run bash scripts/export_graph_fixtures.sh
+          git diff --exit-code -- tests/fixtures website/public/graph-fixtures \
+            || (echo "graph fixtures are stale: run scripts/export_graph_fixtures.sh and commit"; exit 1)
+          pixi run python3 scripts/gen_diagnostics.py --check
+          pixi run python3 scripts/gen_api_reference.py --check
+          pixi run python3 scripts/test_inventory.py --check \
+            || (echo "test inventory is stale: run scripts/test_inventory.py and commit"; exit 1)
+
+      - name: Graph diff (CI guard against unintended architecture drift)
+        run: |
+          # A clean pair must exit 0; the intentional before/after fixture
+          # drift must be detected (exit 1) — proving the CI guard works.
+          pixi run python3 scripts/graph_diff.py \
+            tests/fixtures/graph_before.json tests/fixtures/graph_before.json
+          if pixi run python3 scripts/graph_diff.py \
+            tests/fixtures/graph_before.json tests/fixtures/graph_after.json; then
+            echo "unexpected: the fixture drift was not detected"; exit 1
+          fi
+
+      - name: Compiler experiments (the POC evidence)
+        run: |
+          for e in experiments/exp*.mojo; do
+            echo "--- $e"
+            pixi run mojo run -I . "$e"
+          done
+
+      - name: "Documentation quality gate (P2-15: docs block tags, compilable examples, links, versioned pages, stale API refs)"
+        run: |
+          pixi run python3 scripts/verify_docs.py
+
+  benchmarks:
+    name: benchmarks / linux-x64
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Mojo toolchain (pixi)
+        uses: prefix-dev/setup-pixi@v0.8.0
+        with:
+          pixi-version: latest
+          cache: true
+
+      - name: Run the benchmark suite (median of 3 + compile-time validation)
+        run: |
+          pixi run bash scripts/run_benchmarks.sh | tee benchmarks-run.txt
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: benchmarks-run.txt
+          if-no-files-found: error
+
+  website:
+    name: website / lint+build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint (ESLint) and format check (Prettier)
+        run: |
+          bun run lint
+          bun run format:check
+
+      - name: MCP tool logic tests (P2-14 bun suite)
+        run: bun test
+
+      - name: Build the website (server target)
+        run: bun run build
+
+      - name: Build the static GitHub Pages export
+        run: bun run build:pages
+
+  metadata:
+    name: metadata / release manifest (P0-01)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate release metadata against every synced location
+        run: |
+          python3 scripts/validate_metadata.py

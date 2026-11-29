@@ -1,0 +1,135 @@
+# mjdi
+
+> mjdi is a compile-time-first dependency injection library for Mojo 1.2.0:
+> declare dependencies through types (`Inject[T]` fields), register
+> providers at compile time on an immutable registry chain, validate the
+> whole dependency graph before any application code runs, and resolve
+> instances from a specialized container. It is a DI library only — no
+> HTTP, routing, configuration loading, or other framework features.
+>
+> mjdi runs on `mojo 1.2.0 (2016d0cd)`. Everything documented in the links
+> below describes implemented, tested behavior: the authoritative test
+> inventory reports 114/114 checks in the suite (unit, compile-fail,
+> crash-expected, golden outputs, templates, and the Python tooling
+> checks) and 100% API-surface coverage (814/814 library declarations,
+> 166/166 example declarations) against the 95% gates. Provider kinds:
+> class (transient/singleton/scoped), value, factory (with cached scopes),
+> alias, plus the `use_*` family for third-party structs you do not own,
+> linear services (`@__annotation(mjdi_linear)` + the linear overloads of
+> `register`/`resolve`) for exactly-once resources destroyed explicitly,
+> the `InjectableLifecycle` trait (`post_construct` after wiring,
+> `pre_destruct` before mjdi releases a cached instance), and the typed
+> `override` family for test-registry derivation. The advanced-composition
+> surface (0.10.0) adds named/keyed registrations (`register_keyed[T, K]`,
+> `Keyed[T, K]`, `Inject[T, K]` with `DefaultKey` backward compatibility),
+> multi-bindings (`All[T]` + `count_all`), optional dependencies
+> (`OptionalInject[T]`), provider decorators (`ProviderDecorator` +
+> `register_decorated`), assisted injection (`register_assisted`,
+> `Assisted[P]`, `container.assisted[T]`), registry bundles
+> (`add_provider`), compile-time conditional provider selection
+> (`comptime if` patterns), named and child scopes
+> (`create_scope(name)` / `child_scope()`), and declared factory
+> dependency metadata (`register_factory_with_deps`). The runtime surface adds
+> startup validation (`validate_runtime`), the value-provider inventory,
+> the lexical guards (`with_scope`/`with_container`, `ScopeGuard`/
+> `ContainerGuard`), opt-in lifecycle tracing, cache statistics, the
+> re-entrancy guard, and the opt-in `debug_tracking` lifecycle-safety
+> diagnostics (unclosed-resource detection at drop time, MJDI-D001/D002).
+> The graph tooling exports the dependency graph (`graph_json`/`graph_dot`),
+> explains resolutions (`explain_resolution`), diffs exports
+> (`scripts/graph_diff.py`), and visualizes them in the website's
+> interactive viewer. Release metadata has a single canonical manifest
+> (`release/manifest.json`) validated in CI (P0-01); every diagnostic
+> carries a pinned stable ID (P0-06); the platform matrix is
+> evidence-based (P0-02); the test inventory is generated from the runners
+> (P0-07). The docs include a step-by-step tutorial whose every code block
+> was compiled and run against the target compiler. A Next.js
+> documentation website ships in `website/`; it serves the docs at
+> versioned URLs (`/docs/0.10.0/...`, older releases as frozen snapshots),
+> every page is copyable as markdown via `/api/docs/<version>/<page>.md`,
+> its `/graph-viewer` route is the interactive graph viewer, its
+> `/playground` route serves verified example presets with full output
+> provenance (frozen toolchain output; no server-side execution), and its
+> `/api/mcp` MCP endpoint exposes this documentation set, the diagnostic
+> catalog, and the example sources to MCP-capable clients with validated,
+> size-capped graph-artifact inspection. Releases ship SHA-256 checksums
+> and an SBOM (`scripts/make_release.py`); `SECURITY.md` is the reporting
+> policy and `docs/security-posture.md` the full review.
+
+## Docs
+
+- [Documentation index](docs/index.md): the map of all documentation with role-based reading paths.
+- [Getting started](docs/getting-started.md): install Mojo, add mjdi, the first wired program, daily commands.
+- [Tutorial](docs/tutorial.md): build a complete application step by step; every code block and output verified on Mojo 1.2.0.
+- [Core concepts](docs/core-concepts.md): services, providers, scopes, registries, containers, and the compile-time/runtime split.
+
+## Guides
+
+- [Usage guide](docs/usage.md): the concise practical guide — declaring services, every provider kind, scopes, custom construction, the error model.
+- [Providers](docs/providers.md): class, value, factory, and alias providers in depth, with a selection guide.
+- [Third-party types](docs/third-party.md): the `use_*` family (`use_value`, `use_provider`) for structs you do not own and cannot conform to `Injectable`, with every lifetime.
+- [Scopes and lifetimes](docs/scopes-and-lifetimes.md): transient/singleton/scoped semantics, the `Scope` API, value mirroring.
+- [Dependency declaration](docs/dependency-declaration.md): `Inject[T]`, `value()`, `is_resolved()`, `cloned()`, nested graphs, the immutable-reference rule.
+- [Keyed and qualified registrations](docs/keyed-registrations.md): `register_keyed[T, K]`, the `Keyed[T, K]` provider kind, `Inject[T, K]` qualifiers, `DefaultKey` compatibility.
+- [Multi-bindings](docs/multi-bindings.md): `All[T]` resolves every provider of `T` in registration order; empty collections are legitimate; `count_all[T]()`.
+- [Optional dependencies](docs/optional-dependencies.md): `OptionalInject[T]` — absence is a runtime flag, never a validation failure.
+- [Provider decorators](docs/provider-decorators.md): the `ProviderDecorator` trait and `register_decorated[...]` cross-cutting hooks.
+- [Assisted injection](docs/assisted-injection.md): `register_assisted[T, P, factory]`, the `Assisted[P]` field, `container.assisted[T](param)`.
+- [Registry bundles](docs/registry-bundles.md): reusable registry fragments composed with `add_provider[H, R]()`.
+- [Conditional providers](docs/conditional-providers.md): compile-time `comptime if` selection of registration chains — no runtime branching.
+- [Child scopes](docs/child-scopes.md): named request scopes, `child_scope()`, copy-inherit ownership.
+- [Factory dependency metadata](docs/factory-dependencies.md): `register_factory_with_deps[...]` declares what a factory resolves so the graph sees through it.
+- [Linear services](docs/linear-services.md): `@__annotation(mjdi_linear)` linear types — construct in place, single use through the `resolve[T](visitor)` overload, explicit `destroy`.
+- [Injectable](docs/injectable.md): the construction contract, two-phase construction, overriding `create`.
+- [Lifecycle hooks](docs/lifecycle.md): the `InjectableLifecycle` trait — `post_construct` after wiring, `pre_destruct` before mjdi releases a cached instance (`Container.close()` / `Scope.close_scope()`), and the deliberate exclusions.
+- [Patterns and best practices](docs/patterns.md): composition roots, configuration, shared state, anti-patterns.
+- [FAQ](docs/faq.md): short answers to common questions.
+
+## Correctness
+
+- [Compile-time validation](docs/compile-time-validation.md): everything mjdi rejects before your program runs, when the checks fire, the detection boundaries.
+- [Validation output contract](docs/validation-output-contract.md): the pinned diagnostic-ID system (P0-06) — the ID policy, the 30-entry catalog, and the compiler limitations.
+- [Runtime error reference](docs/runtime-error-reference.md): the four runtime error categories with stable IDs, context, and remediation (P0-08).
+- [Close semantics](docs/close-semantics.md): the exact test-pinned `close()`/`close_scope()` contract (P0-04).
+- [Lifecycle failure policy](docs/lifecycle-failure-policy.md): what happens when cleanup fails (P0-05).
+- [Lifecycle safety diagnostics](docs/lifecycle-safety-diagnostics.md): the opt-in `debug_tracking` specialization and the unclosed-resource diagnostics (P0-03).
+- [Scope behavior matrix](docs/scope-behavior-matrix.md): the provider/lifetime/scope matrix, every row test-pinned (P0-10).
+- [Alias semantics](docs/alias-semantics.md): the complete alias contract — lifetimes not instances, cache ownership, precedence (P0-09).
+- [Diagnostics](docs/diagnostics.md): the complete catalog of compile-time errors, runtime raises, and aborts with exact message text and fixes.
+- [Ownership and memory](docs/ownership-and-memory.md): who owns which instance, `Copyable` requirements, destruction, why disposal is explicit (the opt-in lifecycle hooks).
+
+## Reference
+
+- [API reference](docs/api-reference.md): every public symbol with signatures, bounds, semantics.
+- [Documentation website](docs/docs-website.md): the website serving this set — versioned URLs, copy-as-markdown, raw endpoints, search, version switcher.
+- [Examples guide](docs/examples-guide.md): the ten example applications, how to run them, how their tests verify them.
+- [Testing](docs/testing.md): the test suite, compile-fail fixtures, golden outputs, the static coverage methodology.
+- [Test inventory](docs/test-inventory.md): the authoritative, generated suite counts and the coverage definitions (P0-07).
+- [MCP server](docs/mcp-server.md): the website's `/api/mcp` Model Context Protocol endpoint — transport, all fourteen tools, resources, error model.
+- [Playground](docs/playground.md): the website's `/playground` route — verified example presets with full output provenance (P2-13).
+- [Changelog](CHANGELOG.md): release history.
+
+## Internals
+
+- [Architecture](docs/architecture.md): components, the registry chain, dispatch mechanics, design rationale.
+- [Release metadata and versioning](docs/release-metadata.md): the canonical manifest, the synced locations, the validator (P0-01).
+- [Compiler compatibility](docs/compiler-compatibility.md): the evidence-based platform matrix (P0-02).
+- [Release checklist](docs/release-checklist.md): the release gate, the CI jobs, the pre-tag checklist.
+- [Migration notes](docs/migration-notes.md): every 0.9.0 change classified.
+- [Migration guide: 0.7 → 0.8](docs/migration-0.7-to-0.8.md): the actual 0.8.0 API delta with before/after examples and verification steps (P2-16).
+- [Migration guide template](docs/migration-guide-template.md): the structure every future release's migration guide extends.
+- [Async factories](docs/async-factories.md): the deferred P2-06 design and the compiler experiments behind the deferral.
+- [Borrowed providers](docs/borrowed-providers.md): the deferred P2-11 design and the compiler experiments behind the deferral.
+- [Package distribution](docs/distribution.md): the ecosystem review, the reproducible install path, checksums and SBOM (P2-17).
+- [Security posture](docs/security-posture.md): the website/MCP attack-surface review, dependency policy, workflow permissions, release integrity (P2-18).
+- [Technical investigation](docs/technical-investigation.md): the compiler-feature verification matrix (33 verified/unsupported rows plus implementation findings) behind every design decision.
+- [Known limitations](docs/known-limitations.md): what Mojo 1.2.0 cannot express, the workarounds, every deviation from the product requirements.
+- [Acceptance criteria](docs/acceptance-criteria.md): the status of every product and functional requirement.
+
+## Repository
+
+- [AGENTS.md](AGENTS.md): guidance for AI coding agents (invariants, verified compiler facts, commands, process).
+- [CLAUDE.md](CLAUDE.md): Claude-specific notes and the verification loop.
+- [OWNERS.md](OWNERS.md): ownership and review model.
+- [website/](website/README.md): Next.js documentation site (versioned `/docs/<version>/...` routes, copy-as-markdown) and MCP endpoint (`/api/mcp`).
+- [LICENSE](LICENSE): MIT license.

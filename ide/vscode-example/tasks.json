@@ -1,0 +1,51 @@
+{
+  "//": "Example VS Code integration for mjdi diagnostics (P1-11). Copy this object into .vscode/tasks.json in your mjdi application. The problemMatcher converts mjdi compile-time diagnostics (constraint failures starting with `mjdi:`) into editor problems; each message's leading text maps to a diagnostic ID in diagnostics/catalog.json, which carries the quick fix and documentation link. The build task assumes the pixi manifest from the mjdi repository (mojoproject.toml pins the toolchain).",
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "mjdi: run application",
+      "type": "shell",
+      "command": "pixi run mojo run -I . app.mojo",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "mjdi",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):\\d+: error: constraint failed: (mjdi: .*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      },
+      "presentation": { "clear": true, "reveal": "always" }
+    },
+    {
+      "label": "mjdi: build (check the graph)",
+      "type": "shell",
+      "command": "pixi run mojo build -I . app.mojo -o build/app",
+      "problemMatcher": {
+        "owner": "mjdi",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):\\d+: error: constraint failed: (mjdi: .*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      }
+    },
+    {
+      "label": "mjdi: test suite",
+      "type": "shell",
+      "command": "pixi run bash scripts/run_tests.sh",
+      "problemMatcher": {
+        "owner": "mjdi-tests",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        }
+      }
+    }
+  ]
+}

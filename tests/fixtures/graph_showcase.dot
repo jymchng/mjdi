@@ -1,0 +1,17 @@
+digraph mjdi {
+  rankdir=LR;
+  node [shape=record, style="rounded,filled", fontname="Helvetica"];
+  "ShowcaseConfig" [label="{ShowcaseConfig|value|transient}", fillcolor="#fff2cc", style="rounded,filled"];
+  "Gateway" [label="{Gateway|class|singleton}", fillcolor="#dae8fc", style="rounded,filled"];
+  "Session" [label="{Session|class|scoped}", fillcolor="#d5e8d4", style="rounded,filled"];
+  "Worker" [label="{Worker|class|transient}", fillcolor="#f5f5f5", style="rounded,filled"];
+  "Cached" [label="{Cached|class|singleton}", fillcolor="#dae8fc", style="rounded,filled"];
+  "Metrics" [label="{Metrics|factory|singleton}", fillcolor="#e1d5e7", style="rounded,filled"];
+  "ReadModel" [label="{ReadModel|alias|singleton}", fillcolor="#ffe6cc", style="rounded,filled,dashed"];
+  "Gateway" -> "ShowcaseConfig";
+  "Session" -> "Gateway";
+  "Worker" -> "Gateway";
+  "Worker" -> "Session";
+  "ReadModel" -> "Cached" [style=dashed];
+  "ReadModel" -> "ShowcaseConfig";
+}

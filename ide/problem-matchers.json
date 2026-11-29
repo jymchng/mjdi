@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mjdi problem matchers for GitHub Actions",
+  "description": "GitHub Actions problem matchers turn mjdi diagnostics into workflow annotations. Add this file to your repository and reference it from a workflow step with `echo \"::add-matcher::ide/problem-matchers.json\"` before running the build or tests. The matchers recognize every mjdi diagnostic: the `mjdi:` prefix in compile-time constraint failures, runtime Errors, and aborts. The diagnostic catalog (diagnostics/catalog.json) maps each matched message to its stable ID and quick fix.",
+  "problemMatcher": [
+    {
+      "owner": "mjdi-compile-time",
+      "pattern": [
+        {
+          "regexp": "^(.*):(\\d+):\\d+: error: constraint failed: (mjdi: .*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      ]
+    },
+    {
+      "owner": "mjdi-runtime",
+      "pattern": [
+        {
+          "regexp": "^Unhandled exception caught during execution: At (.*):(\\d+):\\d+: (?:AssertionError: )?(mjdi: .*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      ]
+    },
+    {
+      "owner": "mjdi-generic",
+      "pattern": [
+        {
+          "regexp": "^\\s*(mjdi: .*)$",
+          "message": 1
+        }
+      ]
+    }
+  ]
+}

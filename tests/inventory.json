@@ -1,0 +1,214 @@
+{
+  "schema": "mjdi.inventory/1",
+  "generator": "scripts/test_inventory.py",
+  "policy": "The authoritative test inventory (P0-07). Every count is derived from the runners by this script; documentation quotes this inventory, and CI fails when the report is stale or a document quotes an unreconciled figure.",
+  "runner": "scripts/run_tests.sh",
+  "categories": {
+    "unit_tests": {
+      "count": 52,
+      "files": [
+        "test_alias_semantics.mojo",
+        "test_aliases.mojo",
+        "test_assisted.mojo",
+        "test_bundles.mojo",
+        "test_child_scopes.mojo",
+        "test_close_semantics.mojo",
+        "test_conditional.mojo",
+        "test_construction_order.mojo",
+        "test_container.mojo",
+        "test_debug_tracking.mojo",
+        "test_decorator.mojo",
+        "test_dependency_graph.mojo",
+        "test_dependency_scanner.mojo",
+        "test_example_alias_bindings.mojo",
+        "test_example_assisted_reports.mojo",
+        "test_example_basic_wiring.mojo",
+        "test_example_bundled_modules.mojo",
+        "test_example_custom_construction.mojo",
+        "test_example_factory_providers.mojo",
+        "test_example_keyed_providers.mojo",
+        "test_example_layered_app.mojo",
+        "test_example_linear_resources.mojo",
+        "test_example_mixed_providers_app.mojo",
+        "test_example_plugin_pipeline.mojo",
+        "test_example_scope_hierarchy.mojo",
+        "test_example_scoped_sessions.mojo",
+        "test_example_singleton_lifecycle.mojo",
+        "test_example_testing_patterns.mojo",
+        "test_example_transient_pipelines.mojo",
+        "test_example_value_providers.mojo",
+        "test_factories.mojo",
+        "test_factory_deps.mojo",
+        "test_graph.mojo",
+        "test_guards.mojo",
+        "test_inject.mojo",
+        "test_injectable.mojo",
+        "test_introspection.mojo",
+        "test_keyed.mojo",
+        "test_lifecycle.mojo",
+        "test_lifecycle_policy.mojo",
+        "test_linear.mojo",
+        "test_multi.mojo",
+        "test_observability.mojo",
+        "test_optional.mojo",
+        "test_override.mojo",
+        "test_reentrancy.mojo",
+        "test_registry.mojo",
+        "test_runtime_errors.mojo",
+        "test_runtime_validation.mojo",
+        "test_scope_matrix.mojo",
+        "test_scopes.mojo",
+        "test_use_providers.mojo"
+      ],
+      "command": "mojo run -I . tests/test_<name>.mojo (exit 0 + PASS marker)"
+    },
+    "compile_fail_tests": {
+      "count": 33,
+      "files": [
+        "cf_missing_provider",
+        "cf_duplicate_registration",
+        "cf_circular_dependency",
+        "cf_self_cycle",
+        "cf_singleton_depends_on_scoped",
+        "cf_alias_missing_target",
+        "cf_alias_cycle",
+        "cf_value_not_copyable",
+        "cf_not_injectable_class_provider",
+        "cf_set_value_non_value_provider",
+        "cf_alias_to_value_provider",
+        "cf_alias_target_alias",
+        "cf_cached_factory_not_copyable",
+        "cf_linear_duplicate",
+        "cf_linear_missing_annotation",
+        "cf_linear_resolve_non_linear",
+        "cf_linear_resolve_unannotated",
+        "cf_linear_resolve_unregistered",
+        "cf_lifecycle_missing_pre_destruct",
+        "cf_override_missing_target",
+        "cf_override_then_register_duplicate",
+        "cf_explain_unregistered",
+        "cf_linear_double_destroy",
+        "cf_reserved_key",
+        "cf_missing_qualified",
+        "cf_duplicate_keyed",
+        "cf_unkeyed_with_keyed_only",
+        "cf_assisted_resolve",
+        "cf_assisted_non_assisted",
+        "cf_factory_dep_unregistered",
+        "cf_multi_not_copyable",
+        "cf_keyed_cached_not_copyable",
+        "cf_bundle_collision"
+      ],
+      "command": "mojo build -I . tests/compile_fail/<name>.mojo (must FAIL with the pinned message)"
+    },
+    "crash_expected_tests": {
+      "count": 4,
+      "files": [
+        "crash_unresolved_inject",
+        "crash_scoped_from_container",
+        "crash_scoped_factory_from_container",
+        "crash_assisted_unpopulated"
+      ],
+      "command": "mojo run -I . tests/crash_expected/<name>.mojo (must abort with the pinned diagnostic)"
+    },
+    "strengthening_checks": [
+      {
+        "name": "MJDI-A001 abort diagnostic carries its stable ID",
+        "source": "run_tests.sh (P0-06 strengthening check)"
+      },
+      {
+        "name": "golden_debug_diagnostics (MJDI-D001 + MJDI-D002 output)",
+        "source": "run_tests.sh (P0-03 golden check)"
+      }
+    ],
+    "templates": {
+      "count": 4,
+      "files": [
+        "standard_app",
+        "cli_app",
+        "service_app",
+        "test_app"
+      ],
+      "command": "mojo run -I . templates/<name>/app.mojo (exit 0 + PASS templates/<name>)"
+    },
+    "python_tooling": {
+      "runner_counted_as": 1,
+      "modules": [
+        "test_api_reference.py",
+        "test_diagnostics.py",
+        "test_graph_diff.py",
+        "test_inventory.py",
+        "test_mcp_tools.py",
+        "test_metadata.py"
+      ],
+      "discovered_test_count": 59
+    },
+    "e2e_example": {
+      "count": 1,
+      "files": [
+        "examples/e2e_example.mojo"
+      ]
+    },
+    "golden_examples": {
+      "count": 17,
+      "files": [
+        "basic_wiring",
+        "value_providers",
+        "factory_providers",
+        "alias_bindings",
+        "singleton_lifecycle",
+        "scoped_sessions",
+        "custom_construction",
+        "layered_app",
+        "transient_pipelines",
+        "mixed_providers_app",
+        "linear_resources",
+        "testing_patterns",
+        "keyed_providers",
+        "plugin_pipeline",
+        "assisted_reports",
+        "scope_hierarchy",
+        "bundled_modules"
+      ],
+      "command": "mojo run -I . examples/<name>/app.mojo (golden output must match)"
+    },
+    "suite_check_total": 114
+  },
+  "coverage_gates": {
+    "library_api_surface": {
+      "script": "scripts/coverage_report.py",
+      "exit_code": 0,
+      "summary": "API-surface coverage: 814/814 = 100.0%"
+    },
+    "example_api_surface": {
+      "script": "scripts/example_coverage.py",
+      "exit_code": 0,
+      "summary": "example API-surface coverage: 166/166 = 100.0%"
+    }
+  },
+  "benchmarks": {
+    "files": [
+      "bench_compile_check.mojo",
+      "bench_resolution.mojo"
+    ],
+    "runner": "scripts/run_benchmarks.sh",
+    "note": "benchmarks are measurements, not tests; they are never counted in the suite totals"
+  },
+  "counting_rules": {
+    "suite_check_total": "unit tests + compile-fail cases + crash-expected cases + strengthening checks + templates + 1 python-tooling check + 1 e2e check + golden example cases — exactly what scripts/run_tests.sh counts as pass/fail",
+    "not_counted": [
+      "unittest cases inside the python modules (the runner counts the phase once; the per-case count is listed separately)",
+      "benchmarks",
+      "the website build and lint",
+      "the metadata validator (a release-gate tool, verified by its own CI job)"
+    ]
+  },
+  "historical": {
+    "question": "The PRD quotes both 54 and 55 for the v0.7.0-era suite.",
+    "resolution": "54/54 = the 0.7.0 suite runner's 44 checks plus the ten golden example applications (both 0.7.0 documents quote 54/54). The 55 figure came from sources that counted the runner's python-tooling phase as an additional check while the documentation still quoted the pre-phase figure — i.e. two hand-maintained numbers disagreeing mid-cycle. This inventory replaces both with counts derived from the runner itself.",
+    "archived_docs_quoted": {
+      "54": 1
+    },
+    "policy": "Current-version documents quote tests/inventory.json only; archived document snapshots keep their historical figures."
+  }
+}

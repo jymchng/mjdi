@@ -1,0 +1,21 @@
+import Link from "next/link";
+import { FileQuestion } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-24 text-center sm:px-6">
+      <span className="flex size-12 items-center justify-center rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-400">
+        <FileQuestion className="size-6" />
+      </span>
+      <h1 className="text-3xl font-bold tracking-tight">Page not found</h1>
+      <p className="text-muted-foreground max-w-md">
+        The page you requested does not exist. Browse the documentation map instead —
+        every mjdi guide, reference and example is listed there.
+      </p>
+      <Button asChild>
+        <Link href="/docs">Go to the documentation</Link>
+      </Button>
+    </div>
+  );
+}
