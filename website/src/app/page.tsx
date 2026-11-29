@@ -116,7 +116,7 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero */}
       <section className="border-border border-b bg-gradient-to-b from-orange-500/5 via-transparent to-transparent">
-        <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-20 sm:px-6 md:py-28">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-12 sm:px-6 md:py-28">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary" className="font-mono">
               Mojo 1.2.0
@@ -126,7 +126,7 @@ export default function Home() {
             </Badge>
             <Badge variant="outline">compile-time first</Badge>
           </div>
-          <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
             Dependency injection for{" "}
             <span className="text-orange-600 dark:text-orange-400">Mojo</span> that
             fails at compile time, not in production.
@@ -160,7 +160,7 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 md:py-16">
         <h2 className="text-2xl font-semibold tracking-tight">
           Everything checked before <code className="font-mono text-xl">main()</code>{" "}
           runs
@@ -187,7 +187,7 @@ export default function Home() {
 
       {/* Quickstart */}
       <section className="border-border bg-muted/30 border-y">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:py-16 lg:grid-cols-[1fr_1.2fr] lg:items-start [&>*]:min-w-0">
           <div className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight">
               Wire an application in three lines
@@ -220,7 +220,7 @@ export default function Home() {
       {/* MCP endpoint */}
       <section
         id="mcp"
-        className="mx-auto w-full max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6"
+        className="mx-auto w-full max-w-7xl scroll-mt-20 px-4 py-10 sm:px-6 md:py-16"
       >
         <div className="mb-8 space-y-3">
           <Badge variant="secondary" className="font-mono">
@@ -236,7 +236,7 @@ export default function Home() {
             editor or agent and the docs travel with the tools.
           </p>
         </div>
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-start [&>*]:min-w-0">
           <McpPlayground />
           <Markdown content={MCP_CONFIG_MD} />
         </div>

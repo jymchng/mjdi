@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { MobileDocsNav } from "@/components/site/mobile-nav";
 import { DocsSidebar, type SidebarSection } from "@/components/site/docs-sidebar";
 import { DOC_VERSIONS, LATEST_DOC_VERSION } from "@/lib/docs-versions";
 import {
@@ -48,7 +49,7 @@ export default async function DocsVersionLayout({
   );
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-6 lg:gap-8 lg:py-8 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)]">
       <aside className="sticky top-14 hidden max-h-[calc(100vh-3.5rem)] self-start lg:block">
         <DocsSidebar
           sections={sections}
@@ -56,7 +57,16 @@ export default async function DocsVersionLayout({
           slugsByVersion={slugsByVersion}
         />
       </aside>
-      <div className="min-w-0">{children}</div>
+      <div className="min-w-0">
+        <div className="mb-6 lg:hidden">
+          <MobileDocsNav
+            sections={sections}
+            version={version}
+            slugsByVersion={slugsByVersion}
+          />
+        </div>
+        {children}
+      </div>
     </div>
   );
 }

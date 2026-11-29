@@ -59,13 +59,13 @@ export default async function DocsVersionOverview({ params }: OverviewProps) {
       <article className="min-w-0">
         <div className="mb-8 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-orange-500/15 text-orange-600 dark:text-orange-400">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-600 dark:text-orange-400">
                 <BookOpen className="size-5" />
               </span>
               <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-3xl font-bold tracking-tight">Documentation</h1>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Documentation</h1>
                   <VersionBadge version={version} />
                   <VersionSwitcher
                     current={version}

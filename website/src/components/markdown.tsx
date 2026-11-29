@@ -15,14 +15,14 @@ import "highlight.js/styles/github-dark.css";
  */
 const components = {
   h1: ({ children }: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h1 className="mt-10 mb-6 scroll-mt-24 text-3xl font-bold tracking-tight first:mt-0">
+    <h1 className="mt-10 mb-6 scroll-mt-24 text-2xl sm:text-3xl font-bold tracking-tight first:mt-0">
       {children}
     </h1>
   ),
   h2: ({ children }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       id={slugFromChildren(children)}
-      className="border-border mt-10 mb-4 scroll-mt-24 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0"
+      className="border-border mt-10 mb-4 scroll-mt-24 border-b pb-2 text-xl font-semibold sm:text-2xl tracking-tight first:mt-0"
     >
       {children}
     </h2>
@@ -39,7 +39,7 @@ const components = {
     <h4 className="mt-6 mb-2 text-lg font-semibold">{children}</h4>
   ),
   p: ({ children }: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className="text-foreground/90 my-4 leading-7">{children}</p>
+    <p className="text-foreground/90 my-4 leading-7 break-words">{children}</p>
   ),
   a: ({ href, children }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a
@@ -56,7 +56,7 @@ const components = {
     <ol className="my-4 list-decimal space-y-2 pl-6">{children}</ol>
   ),
   li: ({ children }: React.HTMLAttributes<HTMLLIElement>) => (
-    <li className="marker:text-muted-foreground leading-7">{children}</li>
+    <li className="marker:text-muted-foreground leading-7 break-words">{children}</li>
   ),
   blockquote: ({ children }: React.HTMLAttributes<HTMLElement>) => (
     <blockquote className="text-muted-foreground my-4 border-l-4 border-orange-500/60 bg-orange-500/5 py-1 pr-2 pl-4 italic">
@@ -76,18 +76,18 @@ const components = {
     <thead className="bg-muted/60">{children}</thead>
   ),
   th: ({ children }: React.HTMLAttributes<HTMLTableCellElement>) => (
-    <th className="border-border border-b px-4 py-2.5 text-left font-semibold">
+    <th className="border-border border-b px-3 py-2 text-left font-semibold sm:px-4 sm:py-2.5">
       {children}
     </th>
   ),
   td: ({ children }: React.HTMLAttributes<HTMLTableCellElement>) => (
-    <td className="border-border/60 border-b px-4 py-2.5 align-top leading-6 last:border-b-0">
+    <td className="border-border/60 border-b px-3 py-2 align-top sm:px-4 sm:py-2.5 leading-6 last:border-b-0">
       {children}
     </td>
   ),
   pre: ({ children }: React.HTMLAttributes<HTMLPreElement>) => (
     <div className="group/code relative my-6">
-      <pre className="markdown-code border-border overflow-x-auto rounded-lg border bg-zinc-950 p-4 text-[13px] leading-6 text-zinc-100">
+      <pre className="markdown-code border-border overflow-x-auto rounded-lg border bg-zinc-950 p-3 sm:p-4 text-[13px] leading-6 text-zinc-100">
         {children}
       </pre>
       <CodeBlockCopyButton />

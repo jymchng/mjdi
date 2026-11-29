@@ -6,6 +6,7 @@ import { Flame, TerminalSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DocSearchDialog } from "@/components/site/doc-search-dialog";
+import { MobileNav } from "@/components/site/mobile-nav";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { LATEST_DOC_VERSION, MJDI_VERSION } from "@/lib/docs-versions";
 
@@ -24,7 +25,8 @@ export function SiteHeader() {
 
   return (
     <header className="border-border bg-background/80 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40 w-full border-b backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
+        <MobileNav links={NAV_LINKS} />
         <Link href="/" className="flex items-center gap-2" aria-label="mjdi home">
           <span className="flex size-8 items-center justify-center rounded-lg bg-orange-500/15 text-orange-600 dark:text-orange-400">
             <Flame className="size-5" />
