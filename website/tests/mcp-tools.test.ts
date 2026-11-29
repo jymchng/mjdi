@@ -56,23 +56,64 @@ const CATALOG = {
 const GOOD_GRAPH = JSON.stringify({
   schema: "mjdi.graph/1",
   nodes: [
-    { service: "Config", provider: "value", lifetime: "value", registration: "register_value[T]" },
-    { service: "UserService", provider: "class", lifetime: "transient", registration: "register[T]" },
+    {
+      service: "Config",
+      provider: "value",
+      lifetime: "value",
+      registration: "register_value[T]",
+    },
+    {
+      service: "UserService",
+      provider: "class",
+      lifetime: "transient",
+      registration: "register[T]",
+    },
   ],
   edges: [
-    { consumer: "UserService", dependency: "Config", relation: "inject", lifetime: "value", provider: "value", provided: true },
+    {
+      consumer: "UserService",
+      dependency: "Config",
+      relation: "inject",
+      lifetime: "value",
+      provider: "value",
+      provided: true,
+    },
   ],
 });
 
 const CYCLIC_GRAPH = JSON.stringify({
   schema: "mjdi.graph/1",
   nodes: [
-    { service: "A", provider: "class", lifetime: "transient", registration: "register[T]" },
-    { service: "B", provider: "class", lifetime: "transient", registration: "register[T]" },
+    {
+      service: "A",
+      provider: "class",
+      lifetime: "transient",
+      registration: "register[T]",
+    },
+    {
+      service: "B",
+      provider: "class",
+      lifetime: "transient",
+      registration: "register[T]",
+    },
   ],
   edges: [
-    { consumer: "A", dependency: "B", relation: "inject", lifetime: "transient", provider: "class", provided: true },
-    { consumer: "B", dependency: "A", relation: "inject", lifetime: "transient", provider: "class", provided: true },
+    {
+      consumer: "A",
+      dependency: "B",
+      relation: "inject",
+      lifetime: "transient",
+      provider: "class",
+      provided: true,
+    },
+    {
+      consumer: "B",
+      dependency: "A",
+      relation: "inject",
+      lifetime: "transient",
+      provider: "class",
+      provided: true,
+    },
   ],
 });
 
@@ -174,12 +215,14 @@ describe("searchExamples", () => {
     {
       name: "basic_wiring",
       description: "The smallest complete wiring",
-      content: "def main():\n    var app = Container[registry]()\n    app.resolve[UserService]()",
+      content:
+        "def main():\n    var app = Container[registry]()\n    app.resolve[UserService]()",
     },
     {
       name: "scoped_sessions",
       description: "Session lifetime in a scope",
-      content: "def main():\n    var scope = app.create_scope()\n    scope.resolve[Session]()",
+      content:
+        "def main():\n    var scope = app.create_scope()\n    scope.resolve[Session]()",
     },
   ];
 
@@ -262,12 +305,30 @@ describe("validateGraph", () => {
   test("rejects unknown service references", () => {
     const bad = JSON.stringify({
       schema: "mjdi.graph/1",
-      nodes: [{ service: "A", provider: "class", lifetime: "transient", registration: "register[T]" }],
-      edges: [{ consumer: "A", dependency: "Ghost", relation: "inject", lifetime: "transient", provider: "class", provided: true }],
+      nodes: [
+        {
+          service: "A",
+          provider: "class",
+          lifetime: "transient",
+          registration: "register[T]",
+        },
+      ],
+      edges: [
+        {
+          consumer: "A",
+          dependency: "Ghost",
+          relation: "inject",
+          lifetime: "transient",
+          provider: "class",
+          provided: true,
+        },
+      ],
     });
     const result = validateGraph(bad);
     expect(result.valid).toBe(false);
-    expect(result.problems.some((p) => p.message.includes("unknown service 'Ghost'"))).toBe(true);
+    expect(
+      result.problems.some((p) => p.message.includes("unknown service 'Ghost'"))
+    ).toBe(true);
   });
 
   test("rejects a wrong schema string", () => {
@@ -290,7 +351,7 @@ describe("validateGraph", () => {
   });
 
   test("flags unbalanced DOT braces", () => {
-    const result = validateGraph("digraph deps {\n  \"A\" -> \"B\";\n");
+    const result = validateGraph('digraph deps {\n  "A" -> "B";\n');
     expect(result.valid).toBe(false);
     expect(result.problems[0].message).toContain("unbalanced braces");
   });
@@ -305,7 +366,12 @@ describe("validateGraph", () => {
     const huge = "x".repeat(GRAPH_MAX_BYTES + 1);
     expect(() => validateGraph(huge)).toThrow("too large");
     // A cap-sized artifact passes the size gate (fails on format, not size).
-    const atCap = JSON.stringify({ schema: "mjdi.graph/1", nodes: [], edges: [], pad: "y".repeat(GRAPH_MAX_BYTES - 80) });
+    const atCap = JSON.stringify({
+      schema: "mjdi.graph/1",
+      nodes: [],
+      edges: [],
+      pad: "y".repeat(GRAPH_MAX_BYTES - 80),
+    });
     const result = validateGraph(atCap);
     expect(result.format).toBe("mjdi.graph/1");
   });
