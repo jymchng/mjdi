@@ -80,7 +80,9 @@ export default async function VersionedDocPage({ params }: DocPageProps) {
                   variant="compact"
                 />
               </p>
-              <h1 className="text-2xl font-bold sm:text-3xl tracking-tight">{doc.title}</h1>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                {doc.title}
+              </h1>
               {doc.description && (
                 <p className="text-muted-foreground max-w-3xl leading-7">
                   {doc.description}

@@ -25,8 +25,18 @@ export interface PlaygroundPreset {
   source: string;
   description: string;
   graph: {
-    nodes: { service: string; provider: string; registration: string; lifetime: string }[];
-    edges: { consumer: string; dependency: string; relation: string; lifetime: string }[];
+    nodes: {
+      service: string;
+      provider: string;
+      registration: string;
+      lifetime: string;
+    }[];
+    edges: {
+      consumer: string;
+      dependency: string;
+      relation: string;
+      lifetime: string;
+    }[];
   };
   dot: string;
   output: string;
@@ -98,13 +108,16 @@ export function Playground({
       <div className="bg-muted border-border rounded-md border p-4 text-sm">
         <p className="font-semibold">Output provenance</p>
         <p className="text-muted-foreground mt-1">
-          Every graph, output and compiler rejection on this page was produced
-          by the real toolchain — <strong>mjdi {provenance.mjdi_version}</strong> on{" "}
+          Every graph, output and compiler rejection on this page was produced by the
+          real toolchain — <strong>mjdi {provenance.mjdi_version}</strong> on{" "}
           <strong>{provenance.mojo_version}</strong> — at release time (
           {provenance.generated_at}) and frozen into this page by{" "}
-          <code className="bg-muted rounded px-1">scripts/export_playground_artifacts.py</code>.
-          This playground <strong>does not compile or execute code on the server</strong>;
-          the examples are runnable locally from{" "}
+          <code className="bg-muted rounded px-1">
+            scripts/export_playground_artifacts.py
+          </code>
+          . This playground{" "}
+          <strong>does not compile or execute code on the server</strong>; the examples
+          are runnable locally from{" "}
           <code className="bg-muted rounded px-1">{current.example}</code>.
         </p>
       </div>
@@ -129,10 +142,7 @@ export function Playground({
 
       <p className="text-muted-foreground text-sm">
         {current.description} — runnable locally with{" "}
-        <code className="bg-muted rounded px-1">
-          mojo run -I . {current.example}
-        </code>
-        .
+        <code className="bg-muted rounded px-1">mojo run -I . {current.example}</code>.
       </p>
 
       {/* Tab selector */}
@@ -144,7 +154,7 @@ export function Playground({
             onClick={() => setTab(t.id)}
             className={`px-3 py-2 text-sm ${
               tab === t.id
-                ? "border-primary font-semibold border-b-2"
+                ? "border-primary border-b-2 font-semibold"
                 : "text-muted-foreground"
             }`}
           >
@@ -219,7 +229,10 @@ export function Playground({
               <h3 className="text-sm font-semibold">
                 <code className="bg-muted rounded px-1">mjdi.graph/1</code> JSON export
               </h3>
-              <CopyButton text={JSON.stringify(current.graph, null, 2)} label="graph JSON" />
+              <CopyButton
+                text={JSON.stringify(current.graph, null, 2)}
+                label="graph JSON"
+              />
             </div>
             <pre className="bg-muted max-h-80 overflow-auto rounded-md p-4 text-xs">
               <code>{JSON.stringify(current.graph, null, 2)}</code>
@@ -241,8 +254,9 @@ export function Playground({
         <div className="space-y-2">
           <div className="flex flex-wrap justify-between gap-2">
             <p className="text-muted-foreground text-sm">
-              The exact printed output of <code className="bg-muted rounded px-1">{current.example}</code>{" "}
-              on the release toolchain (the test runner pins these bytes).
+              The exact printed output of{" "}
+              <code className="bg-muted rounded px-1">{current.example}</code> on the
+              release toolchain (the test runner pins these bytes).
             </p>
             <CopyButton text={current.output} label="output" />
           </div>
@@ -255,13 +269,14 @@ export function Playground({
       {tab === "validation" && (
         <div className="space-y-4">
           <p className="text-muted-foreground text-sm">
-            What the compiler does with a broken variant of this wiring: the
-            fixture <code className="bg-muted rounded px-1">{current.validation.fixture}</code>{" "}
-            <strong>must fail to compile</strong>, and the compiler output must
-            contain the pinned fragment{" "}
-            <code className="bg-muted rounded px-1">&quot;{current.validation.expected_fragment}&quot;</code>.
-            The rejection below is the real compiler message captured at release
-            time.
+            What the compiler does with a broken variant of this wiring: the fixture{" "}
+            <code className="bg-muted rounded px-1">{current.validation.fixture}</code>{" "}
+            <strong>must fail to compile</strong>, and the compiler output must contain
+            the pinned fragment{" "}
+            <code className="bg-muted rounded px-1">
+              &quot;{current.validation.expected_fragment}&quot;
+            </code>
+            . The rejection below is the real compiler message captured at release time.
           </p>
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -273,7 +288,9 @@ export function Playground({
             </pre>
           </div>
           <div>
-            <h3 className="mb-2 text-sm font-semibold">The compiler&apos;s rejection</h3>
+            <h3 className="mb-2 text-sm font-semibold">
+              The compiler&apos;s rejection
+            </h3>
             <pre className="bg-muted max-h-72 overflow-auto rounded-md p-4 text-xs">
               <code>{current.validation.compiler_rejection}</code>
             </pre>

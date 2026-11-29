@@ -12,7 +12,7 @@ Regenerate with `python3 scripts/test_inventory.py`; CI fails on drift
 - **Crash-expected tests: 4** (must abort with the pinned diagnostic)
 - **Strengthening checks: 2** (MJDI-A001 abort diagnostic carries its stable ID; golden_debug_diagnostics (MJDI-D001 + MJDI-D002 output))
 - **Composition-root templates: 4** (self-testing)
-- **Python tooling: 1 runner check** (59 unittest cases across 6 modules)
+- **Python tooling: 1 runner check** (72 unittest cases across 7 modules)
 - **End-to-end example: 1**
 - **Golden example applications: 17**
 

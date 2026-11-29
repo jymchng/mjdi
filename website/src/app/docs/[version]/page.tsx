@@ -65,7 +65,9 @@ export default async function DocsVersionOverview({ params }: OverviewProps) {
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Documentation</h1>
+                  <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                    Documentation
+                  </h1>
                   <VersionBadge version={version} />
                   <VersionSwitcher
                     current={version}

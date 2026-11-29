@@ -37,13 +37,22 @@ them again plus the packaging steps.
 
 ## The release workflow (`.github/workflows/release.yml`)
 
-On a `v*` tag:
+On a `v*` tag (or by hand from the Actions tab on a branch: a dry run that publishes nothing):
 
-1. `validate_metadata.py --tag "$GITHUB_REF_NAME"` — the tag must equal
-   `v<manifest version>` (P0-01).
-2. The full suite runs before packaging.
-3. `mojo precompile mjdi -o mjdi-<version>.mojoc`.
-4. The changelog section for the version becomes the release notes.
+1. `verify`: `validate_metadata.py --tag "$GITHUB_REF_NAME"` — the tag must equal
+   `v<manifest version>` (P0-01) — and the full suite.
+2. `build`: `scripts/build_mojoc.py` precompiles **`mjdi.mojoc`** (the file name is the import name;
+   never add the version to it), runs an example using only that file with no source tree on the
+   import path, and writes the tarball and checksums.
+3. `smoke`: the same file is downloaded and smoke-tested on linux-x64, linux-arm64 and macos-arm64
+   (a `.mojoc` is tied to the compiler version but not to an architecture).
+4. `publish` (tags only): `make_release.py --include ...` builds the source zip and SBOM and one
+   `SHA256SUMS` covering all assets; `sha256sum -c` must pass; the changelog section plus install
+   instructions and the checksums become the release notes; `gh release create` attaches
+   `mjdi.mojoc`, the tarball, the zip, the SBOM and `SHA256SUMS`.
+
+`ci.yml` also runs the precompile step on every push, because `mojo precompile` parses every module
+while `mojo run -I .` compiles only what a test uses.
 
 ## Manual pre-tag checklist
 

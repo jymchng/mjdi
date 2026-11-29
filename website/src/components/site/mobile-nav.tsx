@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BookOpen, Menu, TerminalSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,13 +23,13 @@ export interface MobileNavLink {
 /** Hamburger menu with the primary links; visible below the md breakpoint. */
 export function MobileNav({ links }: { links: MobileNavLink[] }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  // Close the drawer after navigating.
-  useEffect(() => setOpen(false), [pathname]);
+  // The drawer is "open for" the page it was opened on, so navigating closes it
+  // without an effect (no setState-in-effect, no stale open state).
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  const open = openFor === pathname;
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={(next) => setOpenFor(next ? pathname : null)}>
       <SheetTrigger asChild>
         <Button
           variant="ghost"
@@ -75,13 +75,12 @@ export function MobileDocsNav(props: {
   slugsByVersion: Record<string, string[]>;
 }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => setOpen(false), [pathname]);
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  const open = openFor === pathname;
 
   return (
     <div className="lg:hidden">
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={open} onOpenChange={(next) => setOpenFor(next ? pathname : null)}>
         <SheetTrigger asChild>
           <Button variant="outline" size="sm" className="w-full justify-start gap-2">
             <BookOpen className="size-4" />

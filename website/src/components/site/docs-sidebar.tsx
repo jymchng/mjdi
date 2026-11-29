@@ -26,54 +26,61 @@ interface DocsSidebarProps {
  * are versioned: /docs/<version>/<slug>. The active entry highlights based
  * on the current route.
  */
-export function DocsSidebar({ sections, version, slugsByVersion, mobile }: DocsSidebarProps) {
+export function DocsSidebar({
+  sections,
+  version,
+  slugsByVersion,
+  mobile,
+}: DocsSidebarProps) {
   const pathname = usePathname();
 
   const nav = (
-      <nav aria-label="Documentation" className="space-y-6 py-2 pr-4">
-        <div className="px-1">
-          <p className="text-muted-foreground mb-1.5 px-2 text-xs font-semibold tracking-wider uppercase">
-            Version
+    <nav aria-label="Documentation" className="space-y-6 py-2 pr-4">
+      <div className="px-1">
+        <p className="text-muted-foreground mb-1.5 px-2 text-xs font-semibold tracking-wider uppercase">
+          Version
+        </p>
+        <VersionSwitcher
+          current={version}
+          slugsByVersion={slugsByVersion}
+          variant="sidebar"
+        />
+      </div>
+      {sections.map((section) => (
+        <div key={section.name}>
+          <p className="text-muted-foreground mb-2 px-2 text-xs font-semibold tracking-wider uppercase">
+            {section.name}
           </p>
-          <VersionSwitcher
-            current={version}
-            slugsByVersion={slugsByVersion}
-            variant="sidebar"
-          />
+          <ul className="space-y-0.5">
+            {section.docs.map((doc) => {
+              const href = versionedDocsPath(version, doc.slug);
+              const active = pathname === href;
+              return (
+                <li key={doc.slug}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`block rounded-md px-2 py-2 text-sm transition-colors lg:py-1.5 ${
+                      active
+                        ? "bg-orange-500/10 font-medium text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                    }`}
+                  >
+                    {doc.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        {sections.map((section) => (
-          <div key={section.name}>
-            <p className="text-muted-foreground mb-2 px-2 text-xs font-semibold tracking-wider uppercase">
-              {section.name}
-            </p>
-            <ul className="space-y-0.5">
-              {section.docs.map((doc) => {
-                const href = versionedDocsPath(version, doc.slug);
-                const active = pathname === href;
-                return (
-                  <li key={doc.slug}>
-                    <Link
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={`block rounded-md px-2 py-2 text-sm lg:py-1.5 transition-colors ${
-                        active
-                          ? "bg-orange-500/10 font-medium text-orange-700 dark:bg-orange-400/10 dark:text-orange-300"
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                      }`}
-                    >
-                      {doc.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </nav>
+      ))}
+    </nav>
   );
 
   if (mobile) return nav;
   return (
-    <ScrollArea className="h-[calc(100vh-8rem)] lg:h-[calc(100vh-6rem)]">{nav}</ScrollArea>
+    <ScrollArea className="h-[calc(100vh-8rem)] lg:h-[calc(100vh-6rem)]">
+      {nav}
+    </ScrollArea>
   );
 }

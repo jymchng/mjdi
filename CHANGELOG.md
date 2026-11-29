@@ -176,6 +176,26 @@ tests**.
   ([`docs/release-report-0.10.0.md`](docs/release-report-0.10.0.md)).
 
 
+### Packaging and release pipeline fixes
+
+- **`mojo precompile mjdi` now succeeds.** It failed on the previous sources with three errors that
+  `mojo run -I .` never reports (it compiles only what a test uses): a dead
+  `_reject_bad_assisted` import in `registry.mojo`, and two implicit copies of `CacheStats` in
+  `container.mojo` (`return self._stats` → `.copy()`). No behaviour change.
+- **The precompiled package is now importable.** A `.mojoc` takes its module name from the `-o` file
+  name, so the old release asset `mjdi-<version>.mojoc` could only be imported as `mjdi-<version>`.
+  Releases now attach `mjdi.mojoc` plus `mjdi-<version>-mojo-<compiler>.tar.gz`.
+- **`scripts/build_mojoc.py`** precompiles, runs an example using only the result (no source tree on
+  the import path), and writes a deterministic tarball and checksums.
+- **One `SHA256SUMS` covers every release asset** (`make_release.py --include`), verified with
+  `sha256sum -c` before publishing and printed in the release notes.
+- **Workflows:** `setup-pixi` now points at `mojoproject.toml` (every CI run had failed on a missing
+  `pixi.toml`); CI builds and smoke-tests `mjdi.mojoc` on every push; `release.yml` is
+  verify → build → smoke on linux-x64/arm64 and macos-arm64 → publish, with a manual dry run; the
+  Pages deploy is skipped unless `PAGES_ENABLED=true`.
+- **Website:** the mobile drawers no longer set state in an effect (ESLint error); generated
+  directories are ignored by ESLint/Prettier.
+
 ## 0.9.0 — P0 hardening: trust, correctness, and release readiness (2026-11-21)
 
 The trust, correctness and release-readiness release: release metadata with

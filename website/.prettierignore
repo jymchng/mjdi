@@ -10,3 +10,7 @@ server.log
 public
 .husky/_
 content
+.netlify
+repo-docs
+repo-examples
+repo-diagnostics

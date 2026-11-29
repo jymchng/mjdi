@@ -118,6 +118,10 @@ A precompiled package can be produced with:
 mojo precompile mjdi -o mjdi.mojoc
 ```
 
+The output file name **is** the import name: write it as `mjdi.mojoc`, never `mjdi-0.10.0.mojoc`
+(that would only import as `mjdi-0.10.0`). Releases attach a ready-made `mjdi.mojoc`; see
+[Package distribution](docs/distribution.md#4-the-precompiled-mjdimojoc-release-asset).
+
 ## Provider kinds
 
 | Kind | Registration | Notes |
@@ -299,15 +303,17 @@ The test suite requires no external dependencies beyond the Mojo toolchain.
 
 The repository ships GitHub workflows under `.github/workflows/`:
 
-- **`ci.yml`** — runs the full test suite and both coverage gates on every
-  push/PR across Linux x64, Linux ARM64, macOS ARM64, macOS Intel, and
-  Windows, using the [magic](https://modular.com) package manager
-  (`mojoproject.toml` pins the toolchain).
-- **`release.yml`** — on a `v*` tag (e.g. `v0.6.0`), precompiles the package
-  (`mojo precompile mjdi -o mjdi-<version>.mojoc`) and publishes a GitHub
-  Release with the `.mojoc` artifact and the matching changelog section.
-- **`website-pages.yml`** — builds the documentation website as a static
-  export and deploys it to GitHub Pages.
+- **`ci.yml`** — on every push/PR: release-metadata check, the full test suite and both coverage
+  gates on Linux x64, Linux ARM64 and macOS ARM64 (the platforms the Mojo SDK is published for),
+  a **precompile job** that builds `mjdi.mojoc` and runs an example using only that file, the
+  benchmarks, and the website lint/build. The toolchain comes from `mojoproject.toml` via pixi.
+- **`release.yml`** — on a `v*` tag (e.g. `v0.10.0`): validates the tag and runs the full suite,
+  precompiles `mjdi.mojoc` once, smoke-tests that file on Linux x64/ARM64 and macOS ARM64, then
+  publishes a GitHub Release with `mjdi.mojoc`, a tarball, the source zip, an SBOM and one
+  `SHA256SUMS`, using the changelog section as the notes. Run it from the Actions tab on a branch
+  for a dry run that publishes nothing.
+- **`website-pages.yml`** — builds the documentation website as a static export; the GitHub Pages
+  deploy runs only when the repository variable `PAGES_ENABLED` is `true` (production is on Netlify).
 
 The website itself has three deployment targets documented in
 [`website/README.md`](website/README.md): Netlify (`website/netlify.toml`,

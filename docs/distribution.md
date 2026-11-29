@@ -69,6 +69,33 @@ The tag is the version pin; the commit hash your submodule records is
 the content pin. Verify the vendored tree against the release checksum
 of the same version before committing the submodule bump.
 
+### 4. The precompiled `mjdi.mojoc` (release asset)
+
+Each release attaches a precompiled package, so you can use mjdi without the sources:
+
+```sh
+curl -LO https://github.com/jymchng/mjdi/releases/download/v0.10.0/mjdi.mojoc
+curl -LO https://github.com/jymchng/mjdi/releases/download/v0.10.0/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS      # macOS: shasum -a 256 -c --ignore-missing SHA256SUMS
+mkdir -p lib && mv mjdi.mojoc lib/
+mojo run -I lib your_app.mojo                 # or: mojo build -I lib your_app.mojo
+```
+
+Three facts, each verified against Mojo 1.2.0:
+
+- **The file must be named `mjdi.mojoc`.** The module name inside a `.mojoc` is the stem of the
+  `-o` path it was built with; a file built as `mjdi-0.10.0.mojoc` can only be imported as
+  `mjdi-0.10.0`. The version is therefore in the tarball name
+  (`mjdi-<version>-mojo-<compiler>.tar.gz`, which also holds `LICENSE` and `BUILD-INFO.json`),
+  never in the `.mojoc` file name.
+- **Pass the directory, not the file:** `-I lib` works; `-I lib/mjdi.mojoc` does not.
+- **It only loads with the compiler that built it** (Mojo 1.2.0 for this release); it is not
+  architecture specific, so one file serves Linux x64/ARM64 and macOS ARM64. The release workflow
+  smoke-tests the very file it publishes on all three.
+
+Build it yourself with `python3 scripts/build_mojoc.py` (precompile, run an example using only the
+result, write the tarball and checksums to `dist/`).
+
 ## Version selection and pinning
 
 - **Release tags** are `v<semver>` (`v0.10.0`); archives are named
@@ -103,9 +130,11 @@ network.
 
 ## Integrity: checksums, SBOM, signing
 
-- **Checksums.** Every release publishes `SHA256SUMS` covering the
-  archive; the installer verifies it and fails closed. Regenerate the
-  pair from a checkout with `python3 scripts/make_release.py`.
+- **Checksums.** Every release publishes one `SHA256SUMS` covering every attached file: the source
+  archive, the SBOM, `mjdi.mojoc` and its tarball. The installer verifies the archive's line and
+  fails closed; the release workflow runs `sha256sum -c SHA256SUMS` over all of them before
+  publishing, and prints the sums in the release notes. Regenerate the set from a checkout with
+  `python3 scripts/make_release.py --include dist/mjdi.mojoc --include dist/<tarball>`.
 - **SBOM.** Each release ships a software bill of materials
   (`sbom-<version>.json`: every file with its SHA-256, the toolchain
   versions, and the generator) — the integrity counterpart to the

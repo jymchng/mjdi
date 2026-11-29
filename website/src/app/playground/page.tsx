@@ -22,7 +22,9 @@ interface ArtifactsFile {
   provenance: PlaygroundProvenance;
   presets: Record<
     string,
-    Omit<PlaygroundPreset, "source" | "description"> & { graph: PlaygroundPreset["graph"] }
+    Omit<PlaygroundPreset, "source" | "description"> & {
+      graph: PlaygroundPreset["graph"];
+    }
   >;
 }
 
@@ -65,8 +67,8 @@ export default function PlaygroundPage() {
       <main className="container mx-auto max-w-5xl px-4 py-10">
         <h1 className="mb-2 text-3xl font-bold">mjdi playground</h1>
         <p className="text-muted-foreground">
-          The playground artifacts are not deployed with this build. Generate
-          them at release time with{" "}
+          The playground artifacts are not deployed with this build. Generate them at
+          release time with{" "}
           <code className="bg-muted rounded px-1">
             python3 scripts/export_playground_artifacts.py
           </code>
@@ -96,19 +98,18 @@ export default function PlaygroundPage() {
       <h1 className="mb-2 text-3xl font-bold">mjdi playground</h1>
       <p className="text-muted-foreground mb-2">
         Learn mjdi from verified examples: dependency declarations, registry
-        composition, provider and lifetime selection, the exported dependency
-        graph, the exact runtime output, and what the compiler does when the
-        wiring is wrong.
+        composition, provider and lifetime selection, the exported dependency graph, the
+        exact runtime output, and what the compiler does when the wiring is wrong.
       </p>
       <p className="mb-6 text-sm">
-        <Link
-          className="underline"
-          href={`/docs/${LATEST_DOC_VERSION}/tutorial`}
-        >
+        <Link className="underline" href={`/docs/${LATEST_DOC_VERSION}/tutorial`}>
           Follow the tutorial
         </Link>{" "}
         ·{" "}
-        <Link className="underline" href={`/docs/${LATEST_DOC_VERSION}/getting-started`}>
+        <Link
+          className="underline"
+          href={`/docs/${LATEST_DOC_VERSION}/getting-started`}
+        >
           Getting started
         </Link>{" "}
         ·{" "}
@@ -116,7 +117,11 @@ export default function PlaygroundPage() {
           Interactive graph viewer
         </Link>
       </p>
-      <Playground presets={presets} provenance={artifacts.provenance} presetNames={presetNames} />
+      <Playground
+        presets={presets}
+        provenance={artifacts.provenance}
+        presetNames={presetNames}
+      />
     </main>
   );
 }

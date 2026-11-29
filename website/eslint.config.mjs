@@ -51,6 +51,10 @@ const eslintConfig = [
     ignores: [
       "node_modules/**",
       ".next/**",
+      ".netlify/**",
+      "repo-docs/**",
+      "repo-examples/**",
+      "repo-diagnostics/**",
       "out/**",
       "build/**",
       "next-env.d.ts",

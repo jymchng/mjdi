@@ -15,14 +15,14 @@ import "highlight.js/styles/github-dark.css";
  */
 const components = {
   h1: ({ children }: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h1 className="mt-10 mb-6 scroll-mt-24 text-2xl sm:text-3xl font-bold tracking-tight first:mt-0">
+    <h1 className="mt-10 mb-6 scroll-mt-24 text-2xl font-bold tracking-tight first:mt-0 sm:text-3xl">
       {children}
     </h1>
   ),
   h2: ({ children }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       id={slugFromChildren(children)}
-      className="border-border mt-10 mb-4 scroll-mt-24 border-b pb-2 text-xl font-semibold sm:text-2xl tracking-tight first:mt-0"
+      className="border-border mt-10 mb-4 scroll-mt-24 border-b pb-2 text-xl font-semibold tracking-tight first:mt-0 sm:text-2xl"
     >
       {children}
     </h2>
@@ -81,13 +81,13 @@ const components = {
     </th>
   ),
   td: ({ children }: React.HTMLAttributes<HTMLTableCellElement>) => (
-    <td className="border-border/60 border-b px-3 py-2 align-top sm:px-4 sm:py-2.5 leading-6 last:border-b-0">
+    <td className="border-border/60 border-b px-3 py-2 align-top leading-6 last:border-b-0 sm:px-4 sm:py-2.5">
       {children}
     </td>
   ),
   pre: ({ children }: React.HTMLAttributes<HTMLPreElement>) => (
     <div className="group/code relative my-6">
-      <pre className="markdown-code border-border overflow-x-auto rounded-lg border bg-zinc-950 p-3 sm:p-4 text-[13px] leading-6 text-zinc-100">
+      <pre className="markdown-code border-border overflow-x-auto rounded-lg border bg-zinc-950 p-3 text-[13px] leading-6 text-zinc-100 sm:p-4">
         {children}
       </pre>
       <CodeBlockCopyButton />

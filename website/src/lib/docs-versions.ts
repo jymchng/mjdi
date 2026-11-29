@@ -27,7 +27,7 @@ export interface DocVersionInfo {
  *   `scripts/snapshot_archived_docs.py`, and never change.
  */
 export const DOC_VERSIONS: DocVersionInfo[] = [
-    {
+  {
     version: "0.10.0",
     status: "latest",
     released: "2026-11-24",

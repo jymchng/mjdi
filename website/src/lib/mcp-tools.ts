@@ -44,14 +44,20 @@ export interface DiagnosticsLookupResult {
  * then title/cause substring matches in catalog order.
  */
 export function lookupDiagnostics(
-  catalog: { count?: number; diagnostics: CatalogEntry[]; retired_ids?: Record<string, string> },
+  catalog: {
+    count?: number;
+    diagnostics: CatalogEntry[];
+    retired_ids?: Record<string, string>;
+  },
   query: string,
   catalogRelease: string,
   limit = 10
 ): DiagnosticsLookupResult {
   const q = query.trim().toLowerCase();
   if (q.length < 2) {
-    throw new Error("diagnostic lookup needs at least 2 characters (a stable ID like MJDI-E001, or a search term)");
+    throw new Error(
+      "diagnostic lookup needs at least 2 characters (a stable ID like MJDI-E001, or a search term)"
+    );
   }
   const retired = catalog.retired_ids ?? {};
   const exact = catalog.diagnostics.filter((d) => d.id.toLowerCase() === q);
@@ -113,9 +119,7 @@ export function lookupSymbol(
       mentioned_in: docsMentions,
     };
   }
-  const endIdx = lines.findIndex(
-    (l, i) => i > startIdx && /^#{2,3}\s/.test(l)
-  );
+  const endIdx = lines.findIndex((l, i) => i > startIdx && /^#{2,3}\s/.test(l));
   const body = lines
     .slice(startIdx, endIdx === -1 ? lines.length : endIdx)
     .join("\n")
@@ -129,7 +133,10 @@ export function lookupSymbol(
 }
 
 /** Pages whose body mentions the symbol (outside fences is fine — prose counts). */
-export function pagesMentioning(docs: { slug: string; content: string }[], symbol: string): string[] {
+export function pagesMentioning(
+  docs: { slug: string; content: string }[],
+  symbol: string
+): string[] {
   const re = new RegExp(`\\b${symbol}\\b`);
   return docs.filter((d) => re.test(d.content)).map((d) => d.slug);
 }
@@ -168,7 +175,11 @@ export function searchExamples(
       }
     });
     if (example.description.toLowerCase().includes(q) || matched_lines.length) {
-      hits.push({ name: example.name, description: example.description, matched_lines });
+      hits.push({
+        name: example.name,
+        description: example.description,
+        matched_lines,
+      });
       if (hits.length >= limit) break;
     }
   }
@@ -193,10 +204,7 @@ export interface ReleaseNotesResult {
  * (`## <version> ...` up to the next `## ` heading). Deterministic;
  * returns null notes when the changelog has no such section.
  */
-export function extractReleaseNotes(
-  changelog: string,
-  version: string
-): string | null {
+export function extractReleaseNotes(changelog: string, version: string): string | null {
   const lines = changelog.split("\n");
   const start = lines.findIndex((l) => l.startsWith("## ") && l.includes(version));
   if (start === -1) return null;
@@ -231,7 +239,10 @@ export interface GraphValidationResult {
   problems: GraphProblem[];
 }
 
-function detectCycles(nodes: string[], edges: { consumer: string; dependency: string }[]): string[][] {
+function detectCycles(
+  nodes: string[],
+  edges: { consumer: string; dependency: string }[]
+): string[][] {
   const adjacency = new Map<string, string[]>();
   for (const node of nodes) adjacency.set(node, []);
   for (const edge of edges) {
@@ -272,7 +283,9 @@ function detectCycles(nodes: string[], edges: { consumer: string; dependency: st
 export function validateGraph(input: string): GraphValidationResult {
   const bytes = Buffer.byteLength(input, "utf8");
   if (bytes > GRAPH_MAX_BYTES) {
-    throw new Error(`graph artifact too large: ${bytes} bytes (limit ${GRAPH_MAX_BYTES})`);
+    throw new Error(
+      `graph artifact too large: ${bytes} bytes (limit ${GRAPH_MAX_BYTES})`
+    );
   }
   const trimmed = input.trim();
   if (!trimmed) {
@@ -284,12 +297,17 @@ export function validateGraph(input: string): GraphValidationResult {
     try {
       parsed = JSON.parse(trimmed);
     } catch (err) {
-      throw new Error(`graph artifact is not valid JSON: ${(err as Error).message.split("\n")[0]}`);
+      throw new Error(
+        `graph artifact is not valid JSON: ${(err as Error).message.split("\n")[0]}`
+      );
     }
     const problems: GraphProblem[] = [];
     const obj = parsed as Record<string, unknown>;
     if (obj.schema !== "mjdi.graph/1") {
-      problems.push({ path: "schema", message: `expected "mjdi.graph/1", got ${JSON.stringify(obj.schema)}` });
+      problems.push({
+        path: "schema",
+        message: `expected "mjdi.graph/1", got ${JSON.stringify(obj.schema)}`,
+      });
     }
     if (!Array.isArray(obj.nodes)) {
       problems.push({ path: "nodes", message: "must be an array" });
@@ -297,12 +315,21 @@ export function validateGraph(input: string): GraphValidationResult {
     if (!Array.isArray(obj.edges)) {
       problems.push({ path: "edges", message: "must be an array" });
     }
-    const nodesRaw = (Array.isArray(obj.nodes) ? obj.nodes : []) as Record<string, unknown>[];
-    const edgesRaw = (Array.isArray(obj.edges) ? obj.edges : []) as Record<string, unknown>[];
+    const nodesRaw = (Array.isArray(obj.nodes) ? obj.nodes : []) as Record<
+      string,
+      unknown
+    >[];
+    const edgesRaw = (Array.isArray(obj.edges) ? obj.edges : []) as Record<
+      string,
+      unknown
+    >[];
     const services: string[] = [];
     nodesRaw.forEach((n, i) => {
       if (typeof n.service !== "string" || !n.service) {
-        problems.push({ path: `nodes[${i}].service`, message: "must be a non-empty string" });
+        problems.push({
+          path: `nodes[${i}].service`,
+          message: "must be a non-empty string",
+        });
       } else {
         services.push(n.service);
       }
@@ -315,20 +342,35 @@ export function validateGraph(input: string): GraphValidationResult {
     });
     const edges = edgesRaw.map((e, i) => {
       if (typeof e.consumer !== "string" || !e.consumer) {
-        problems.push({ path: `edges[${i}].consumer`, message: "must be a non-empty string" });
+        problems.push({
+          path: `edges[${i}].consumer`,
+          message: "must be a non-empty string",
+        });
       }
       if (typeof e.dependency !== "string" || !e.dependency) {
-        problems.push({ path: `edges[${i}].dependency`, message: "must be a non-empty string" });
+        problems.push({
+          path: `edges[${i}].dependency`,
+          message: "must be a non-empty string",
+        });
       }
-      return { consumer: String(e.consumer ?? ""), dependency: String(e.dependency ?? "") };
+      return {
+        consumer: String(e.consumer ?? ""),
+        dependency: String(e.dependency ?? ""),
+      };
     });
     const known = new Set(services);
     edges.forEach((e, i) => {
       if (e.consumer && !known.has(e.consumer)) {
-        problems.push({ path: `edges[${i}].consumer`, message: `unknown service '${e.consumer}'` });
+        problems.push({
+          path: `edges[${i}].consumer`,
+          message: `unknown service '${e.consumer}'`,
+        });
       }
       if (e.dependency && !known.has(e.dependency)) {
-        problems.push({ path: `edges[${i}].dependency`, message: `unknown service '${e.dependency}'` });
+        problems.push({
+          path: `edges[${i}].dependency`,
+          message: `unknown service '${e.dependency}'`,
+        });
       }
     });
     const cycles = detectCycles(services, edges);
@@ -348,7 +390,10 @@ export function validateGraph(input: string): GraphValidationResult {
     const opens = (trimmed.match(/\{/g) ?? []).length;
     const closes = (trimmed.match(/\}/g) ?? []).length;
     if (opens !== closes) {
-      problems.push({ path: "body", message: `unbalanced braces: ${opens} open, ${closes} close` });
+      problems.push({
+        path: "body",
+        message: `unbalanced braces: ${opens} open, ${closes} close`,
+      });
     }
     if (!/\bnode\b|\bedge\b|->/.test(trimmed)) {
       problems.push({ path: "body", message: "no node or edge statements found" });
@@ -372,6 +417,12 @@ export function validateGraph(input: string): GraphValidationResult {
     edge_count: 0,
     services: [],
     cycles: [],
-    problems: [{ path: "", message: "unrecognized format: expected a mjdi.graph/1 JSON object or Graphviz DOT" }],
+    problems: [
+      {
+        path: "",
+        message:
+          "unrecognized format: expected a mjdi.graph/1 JSON object or Graphviz DOT",
+      },
+    ],
   };
 }

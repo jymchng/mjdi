@@ -42,10 +42,7 @@ from std.builtin.rebind import rebind_var
 from std.collections import List
 from std.reflection import reflect
 
-from .assisted import (
-    AssistedProvider,
-    _reject_bad_assisted,
-)
+from .assisted import AssistedProvider
 from .decorator import DecoratedProvider, ProviderDecorator
 from .errors import (
     alias_target_missing_message,

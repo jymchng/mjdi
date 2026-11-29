@@ -63,6 +63,10 @@ jobs:
           path: website/out
 
   deploy:
+    # GitHub Pages must be enabled for the repository (Settings -> Pages); until a repository variable
+    # PAGES_ENABLED=true is set the build still runs but the deploy is skipped instead of failing.
+    # The production site is on Netlify (netlify.toml), so Pages is optional.
+    if: vars.PAGES_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:

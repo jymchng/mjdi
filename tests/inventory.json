@@ -135,13 +135,14 @@
       "runner_counted_as": 1,
       "modules": [
         "test_api_reference.py",
+        "test_build_mojoc.py",
         "test_diagnostics.py",
         "test_graph_diff.py",
         "test_inventory.py",
         "test_mcp_tools.py",
         "test_metadata.py"
       ],
-      "discovered_test_count": 59
+      "discovered_test_count": 72
     },
     "e2e_example": {
       "count": 1,

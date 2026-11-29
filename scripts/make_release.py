@@ -17,7 +17,13 @@ Everything is derived from the checkout; nothing is downloaded, nothing
 is executed from the archive content, and the SBOM is generated before
 checksums so both cover the same file set.
 
-Usage: python3 scripts/make_release.py [--out dist]
+Extra release assets (for example the precompiled ``mjdi.mojoc`` and its tarball from
+``scripts/build_mojoc.py``) are added to ``SHA256SUMS`` with ``--include PATH`` (repeatable), so
+ONE checksum file covers everything attached to the release:
+
+    python3 scripts/make_release.py --include dist/mjdi.mojoc --include dist/mjdi-0.10.0-mojo-1.2.0.tar.gz
+
+Usage: python3 scripts/make_release.py [--out dist] [--include PATH ...]
 """
 
 from __future__ import annotations
@@ -27,6 +33,7 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -38,7 +45,7 @@ MANIFEST = json.loads((ROOT / "release" / "manifest.json").read_text())
 
 EXCLUDE_DIRS = {
     ".git", "node_modules", ".next", "out", "__pycache__",
-    ".pytest_cache", ".pixi", ".venv", "dist",
+    ".pytest_cache", ".pixi", ".venv", "dist", ".netlify", ".wrangler",
 }
 EXCLUDE_FILES = {".gitignore", ".env"}
 EXCLUDE_SUFFIXES = (".log",)
@@ -80,6 +87,28 @@ def sha256_of(path: Path) -> str:
     return digest.hexdigest()
 
 
+def checksum_lines(paths: list[Path]) -> list[str]:
+    """``sha256sum``-format lines (``<hex>  <name>``), in the given order; names must be unique."""
+    names = [p.name for p in paths]
+    if len(set(names)) != len(names):
+        raise SystemExit(f"duplicate asset names in the checksum list: {names}")
+    return [f"{sha256_of(p)}  {p.name}" for p in paths]
+
+
+def stage_includes(includes: list[str], out_dir: Path) -> list[Path]:
+    """Resolve ``--include`` paths to files inside ``out_dir`` (copying when they live elsewhere)."""
+    staged: list[Path] = []
+    for raw in includes:
+        src = Path(raw)
+        if not src.is_file():
+            raise SystemExit(f"--include {raw}: not a file")
+        dest = out_dir / src.name
+        if src.resolve() != dest.resolve():
+            shutil.copy2(src, dest)
+        staged.append(dest)
+    return staged
+
+
 def mojo_version() -> str:
     """The pinned compiler version, from pixi (falls back to 'unavailable')."""
     try:
@@ -95,6 +124,10 @@ def mojo_version() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", default="dist", help="output directory")
+    parser.add_argument(
+        "--include", action="append", default=[], metavar="PATH",
+        help="extra release asset to list in SHA256SUMS (repeatable)",
+    )
     args = parser.parse_args()
     out_dir = ROOT / args.out
     out_dir.mkdir(exist_ok=True)
@@ -142,10 +175,7 @@ def main() -> int:
     sbom_path.write_text(json.dumps(sbom, indent=2) + "\n", encoding="utf-8")
 
     # 3. The checksums (standard sha256sum format: "<hex>  <name>").
-    lines = [
-        f"{sha256_of(zip_path)}  {zip_path.name}",
-        f"{sha256_of(sbom_path)}  {sbom_path.name}",
-    ]
+    lines = checksum_lines([zip_path, sbom_path, *stage_includes(args.include, out_dir)])
     sums_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"archive: {zip_path} ({zip_path.stat().st_size / 1024:.0f} KiB, {len(files)} files)")

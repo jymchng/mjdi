@@ -196,7 +196,11 @@ const DIAGNOSTICS_ROOT_CANDIDATES = [
 ];
 
 function loadDiagnosticsCatalog(): {
-  catalog: { count?: number; diagnostics: Parameters<typeof lookupDiagnostics>[0]["diagnostics"]; retired_ids?: Record<string, string> };
+  catalog: {
+    count?: number;
+    diagnostics: Parameters<typeof lookupDiagnostics>[0]["diagnostics"];
+    retired_ids?: Record<string, string>;
+  };
   release: string;
 } {
   const root = DIAGNOSTICS_ROOT_CANDIDATES.find((dir) =>
@@ -207,16 +211,17 @@ function loadDiagnosticsCatalog(): {
       "diagnostics/catalog.json is not deployed next to this endpoint; the diagnostics_lookup tool is unavailable"
     );
   }
-  const raw = JSON.parse(
-    fs.readFileSync(path.join(root, "catalog.json"), "utf8")
-  ) as {
+  const raw = JSON.parse(fs.readFileSync(path.join(root, "catalog.json"), "utf8")) as {
     schema?: string;
     generator?: string;
     count?: number;
     diagnostics: Parameters<typeof lookupDiagnostics>[0]["diagnostics"];
     retired_ids?: Record<string, string>;
   };
-  return { catalog: raw, release: raw.generator ?? raw.schema ?? "diagnostics catalog" };
+  return {
+    catalog: raw,
+    release: raw.generator ?? raw.schema ?? "diagnostics catalog",
+  };
 }
 
 const tools: ToolDefinition[] = [
@@ -417,7 +422,8 @@ const tools: ToolDefinition[] = [
       properties: {
         query: {
           type: "string",
-          description: "A stable diagnostic ID (MJDI-E001) or a search term (min 2 characters)",
+          description:
+            "A stable diagnostic ID (MJDI-E001) or a search term (min 2 characters)",
         },
         limit: {
           type: "number",
@@ -469,7 +475,9 @@ const tools: ToolDefinition[] = [
         const doc = getDoc(meta.slug, version);
         if (doc) contents.push({ slug: meta.slug, content: doc.content });
       }
-      return json(lookupSymbol(apiRef.content, symbol, pagesMentioning(contents, symbol)));
+      return json(
+        lookupSymbol(apiRef.content, symbol, pagesMentioning(contents, symbol))
+      );
     },
   },
   {
@@ -494,10 +502,16 @@ const tools: ToolDefinition[] = [
         args.limit === undefined
           ? 8
           : z.number().int().positive().max(17).parse(args.limit);
-      const examples = listExamples().map((info: { name: string; description: string }) => {
-        const ex = getExample(info.name);
-        return { name: info.name, description: info.description, content: ex?.content ?? "" };
-      });
+      const examples = listExamples().map(
+        (info: { name: string; description: string }) => {
+          const ex = getExample(info.name);
+          return {
+            name: info.name,
+            description: info.description,
+            content: ex?.content ?? "",
+          };
+        }
+      );
       return json({ query, hits: searchExamples(examples, query, limit) });
     },
   },
@@ -533,14 +547,18 @@ const tools: ToolDefinition[] = [
       properties: {
         graph: {
           type: "string",
-          description: "The graph artifact text (mjdi.graph/1 JSON or Graphviz DOT, max 256 KiB)",
+          description:
+            "The graph artifact text (mjdi.graph/1 JSON or Graphviz DOT, max 256 KiB)",
         },
       },
       required: ["graph"],
       additionalProperties: false,
     },
     handler: (args) => {
-      const graph = z.string().max(300 * 1024).parse(args.graph);
+      const graph = z
+        .string()
+        .max(300 * 1024)
+        .parse(args.graph);
       return json(validateGraph(graph));
     },
   },
@@ -834,7 +852,11 @@ export async function POST(request: NextRequest) {
   const contentLength = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(contentLength) && contentLength > MCP_MAX_BODY_BYTES) {
     return NextResponse.json(
-      failure(null, INVALID_REQUEST, `Request body too large (limit ${MCP_MAX_BODY_BYTES} bytes)`),
+      failure(
+        null,
+        INVALID_REQUEST,
+        `Request body too large (limit ${MCP_MAX_BODY_BYTES} bytes)`
+      ),
       { status: 413, headers: corsHeaders }
     );
   }

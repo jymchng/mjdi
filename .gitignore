@@ -5,3 +5,7 @@ node_modules/
 
 # Local Netlify folder
 .netlify
+website/.next/
+website/out/
+website/.netlify/
+dist/

@@ -573,7 +573,7 @@ struct Container[
     def stats_snapshot(self) -> CacheStats:
         """A copy of the cache-statistics counters (all zeros unless the
         `collect_stats=True` specialization is used)."""
-        return self._stats
+        return self._stats.copy()
 
     def stats_report(self) -> String:
         """The cache-statistics counters as one deterministic line."""
@@ -1081,7 +1081,7 @@ struct Scope[
 
     def stats_snapshot(self) -> CacheStats:
         """A copy of this scope's cache-statistics counters."""
-        return self._stats
+        return self._stats.copy()
 
     def stats_report(self) -> String:
         """This scope's cache-statistics counters as one line."""
