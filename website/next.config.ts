@@ -24,7 +24,12 @@ const nextConfig: NextConfig = {
    * file tracer (and the Netlify Next runtime) to ship them with the bundle.
    */
   outputFileTracingIncludes: {
-    "/**": ["./repo-docs/**", "./repo-examples/**", "./repo-diagnostics/**", "./content/**"],
+    "/**": [
+      "./repo-docs/**",
+      "./repo-examples/**",
+      "./repo-diagnostics/**",
+      "./content/**",
+    ],
   },
   /* config options here */
   typescript: {
